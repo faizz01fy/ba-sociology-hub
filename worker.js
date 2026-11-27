@@ -231,6 +231,15 @@ export default {
         }
       });
     }
+    if (url.pathname === '/googlecc1278a121b1b587.html') {
+      return new Response('google-site-verification: googlecc1278a121b1b587.html\n', {
+        status: 200,
+        headers: {
+          'Content-Type': 'text/html; charset=utf-8',
+          'Cache-Control': 'public, max-age=3600'
+        }
+      });
+    }
     if (url.pathname.startsWith('/assets/pdfjs/') && url.pathname.endsWith('.bcmap')) {
       const fileName = url.pathname.split('/').pop();
       return Response.redirect(`https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/cmaps/${fileName}`, 301);
