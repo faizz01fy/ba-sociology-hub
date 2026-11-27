@@ -3087,6 +3087,13 @@ Sitemap: https://academichubfaiz.in/sitemap-video.xml
     }
     if (url.pathname === "/live-owner.js" && (request.method === "GET" || request.method === "HEAD")) return new Response(OWNER_LIVE_SCRIPT,{headers:{"Content-Type":"application/javascript; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
     if (url.pathname === "/traffic-tracker.js" && (request.method === "GET" || request.method === "HEAD")) return new Response(TRACKER_SCRIPT,{headers:{"Content-Type":"application/javascript; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
+    if (url.pathname === "/consent-banner.js" && (request.method === "GET" || request.method === "HEAD")) {
+      const cleanAssetUrl = new URL("/consent-banner.js", request.url);
+      const assetResp = await env.ASSETS.fetch(new Request(cleanAssetUrl, request));
+      if (assetResp.ok) return assetResp;
+      const fallbackScript = `(function(){var p=typeof location!=='undefined'&&/^\\/privacy-policy(?:\\.html)?$/i.test(location.pathname);window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=gtag;var e=typeof window.HUB_IS_EUROPE!=='undefined'?window.HUB_IS_EUROPE:false;function l(){if(p||window._hubGA4Loaded)return;window._hubGA4Loaded=true;try{if(!document.querySelector('script[src*="googletagmanager.com/gtag/js"]')){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-5WRBVFQK55';document.head.appendChild(s);gtag('js',new Date());gtag('config','G-5WRBVFQK55');}}catch(err){}}if(!e){gtag('consent','default',{'analytics_storage':'granted','ad_storage':'granted','ad_user_data':'granted','ad_personalization':'granted'});l();return;}gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','wait_for_update':500});(window.adsbygoogle=window.adsbygoogle||[]).pauseAdRequests=1;var listening=false;function c(){if(!listening&&typeof window.__tcfapi==='function'){listening=true;window.__tcfapi('addEventListener',2,function(tc,ok){if(!ok||!tc||tc.cmpStatus!=='loaded'||tc.gdprApplies!==true||!tc.tcString||['useractioncomplete','tcloaded'].indexOf(tc.eventStatus)===-1)return;var pu=tc.purpose&&tc.purpose.consents||{};var as=tc.vendor&&tc.vendor.consents&&tc.vendor.consents[755]===true&&pu[1]===true;var ap=as&&pu[3]===true&&pu[4]===true;var aa=as&&(pu[8]===true||pu[9]===true);gtag('consent','update',{'ad_storage':as?'granted':'denied','ad_user_data':as?'granted':'denied','ad_personalization':ap?'granted':'denied','analytics_storage':aa?'granted':'denied'});if(aa)l();var ads=window.adsbygoogle=window.adsbygoogle||[];ads.pauseAdRequests=1;if(as){ads.requestNonPersonalizedAds=ap?0:1;ads.pauseAdRequests=0;}});}var b=document.getElementById('hub-consent-reopen');if(!b||!window.googlefc||typeof window.googlefc.showRevocationMessage!=='function')return false;if(b.hidden){b.addEventListener('click',function(){(window.adsbygoogle=window.adsbygoogle||[]).pauseAdRequests=1;window.googlefc.showRevocationMessage();});b.hidden=false;}return listening;}if(!c()){var k=0,iv=setInterval(function(){if(c()||++k>=150)clearInterval(iv);},200);}})();`;
+      return new Response(fallbackScript,{headers:{"Content-Type":"application/javascript; charset=utf-8","Cache-Control":"public, max-age=86400","X-Content-Type-Options":"nosniff"}});
+    }
     if (url.pathname === '/api/answer-evaluate-text' || url.pathname === '/api/study-helper' || url.pathname === '/api/study-helper/status') return handleStudyHelper(request, env, () => canOpenMock(request, env));
     if (url.pathname === '/api/notices') return handleUniversityNotices(request, env, ctx);
     if (url.pathname === '/api/whatsapp/webhook') return handleWhatsAppWebhook(request, env, ctx);
@@ -3282,6 +3289,11 @@ Sitemap: https://academichubfaiz.in/sitemap-video.xml
       return Response.redirect(new URL('/history-mock-test', request.url).toString(), 301);
     }
 
+    // Redirect legacy /psc-cracker route to active PSC LDC & LGS Mock Test portal
+    if (url.pathname === '/psc-cracker' || url.pathname === '/psc-cracker.html') {
+      return Response.redirect(new URL('/psc-ldc-mock-test-malayalam', request.url).toString(), 301);
+    }
+
     // Policy Page Canonical Redirects (100% AdSense & Legal Compliance)
     if (url.pathname === '/privacy' || url.pathname === '/privacy.html') {
       return Response.redirect(new URL('/privacy-policy', request.url).toString(), 301);
@@ -3407,10 +3419,13 @@ Sitemap: https://academichubfaiz.in/sitemap-video.xml
       })).catch(() => {});
       ctx.waitUntil(task);
 
-      const isUtilityPath = /^\/(?:psc-cracker)(?:\.html)?$/i.test(url.pathname);
+      const rawHtml = await response.text();
+      const hasNoIndex = /<meta\b[^>]*name\s*=\s*["']robots["'][^>]*content\s*=\s*["'][^"']*noindex/i.test(rawHtml);
+      response = new Response(rawHtml, response);
+
+      const isUtilityPath = /^\/(?:psc-cracker|calicut-university-fyugp|soc-lms|study-guide-reader|sociology-without-timer|malayalamtest|privacy-policy|terms|disclaimer|contact)(?:\.html)?$/i.test(url.pathname);
       
-      const isFyugpPage = url.pathname === fyugpQuizPath || url.pathname === fyugpQuizPath + "/";
-      const canLoadAds = !isUtilityPath && !isFyugpPage;
+      const canLoadAds = !isUtilityPath && !hasNoIndex;
 
       const isEU = request.cf?.isEUCountry === "1" || request.cf?.isEUCountry === true;
       const euCountries = new Set([
@@ -3435,20 +3450,17 @@ Sitemap: https://academichubfaiz.in/sitemap-video.xml
       const isPrivacyPolicy = /^\/privacy-policy(?:\.html)?$/i.test(url.pathname);
       const isContactPage = /^\/contact(?:\.html)?$/i.test(url.pathname);
 
-      if (!isPrivacyPolicy) {
-        response = new HTMLRewriter()
+      response = new HTMLRewriter()
         .on("head", {
           element(el) {
             const pauseAds = requiresConsent ? ' (window.adsbygoogle = window.adsbygoogle || []).pauseAdRequests = 1;' : '';
-            el.prepend(`<script>window.HUB_IS_EUROPE = ${requiresConsent};${pauseAds}</script>`, { html: true });
+            el.prepend(`<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.HUB_IS_EUROPE = ${requiresConsent};${pauseAds}</script>`, { html: true });
             el.append('<script src="/consent-banner.js?v=20261110b"></script>', { html: true });
-            if (!isContactPage) {
+            if (!isContactPage && !isPrivacyPolicy) {
               el.append('<style id="hub-protection-global">*,*::before,*::after{-webkit-touch-callout:none!important;-webkit-user-select:none!important;-moz-user-select:none!important;-ms-user-select:none!important;user-select:none!important}img{-webkit-user-drag:none!important;user-drag:none!important}@media print{html,body{display:none!important;visibility:hidden!important}}a[download],button[download],[download],.btn-download,.download,#downloadBtn,#saveBtn,.save{display:none!important}</style>', { html: true });
             }
 
-
-
-            // Standard AdSense script on all monetized content pages (loads published Google CMP message & ads)
+            // Standard AdSense script on monetized content pages only (excludes thin/noindex/directory/legal pages)
             if (canLoadAds) {
               el.append('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6526381938888583" crossorigin="anonymous"></script>', { html: true });
             }
@@ -3466,12 +3478,10 @@ Sitemap: https://academichubfaiz.in/sitemap-video.xml
         })
         .on("body", {
           element(el) {
-            if (requiresConsent && canLoadAds) {
-              // Discreet button to reopen Google certified privacy choices if needed
-              el.append('<button hidden id="hub-consent-reopen" type="button" aria-label="Privacy and Cookie Settings" style="position:fixed;bottom:12px;left:12px;z-index:9999;background:rgba(23,59,53,0.92);color:#fff;border:1px solid rgba(255,255,255,0.4);border-radius:6px;padding:6px 12px;font:500 12px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.25);">🛡️ Privacy &amp; Cookie Settings</button>', { html: true });
-            }
+            // Persistent consent withdrawal/management control in markup (unhidden by consent-banner.js when CMP is active)
+            el.append('<button hidden id="hub-consent-reopen" type="button" aria-label="Privacy and Cookie Settings" style="position:fixed;bottom:12px;left:12px;z-index:9999;background:rgba(23,59,53,0.92);color:#fff;border:1px solid rgba(255,255,255,0.4);border-radius:6px;padding:6px 12px;font:500 12px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.25);">🛡️ Privacy &amp; Cookie Settings</button>', { html: true });
           el.append('<script src="/traffic-tracker.js?v=20261105_act2" defer></script>', { html: true });
-          if (!isContactPage) {
+          if (!isContactPage && !isPrivacyPolicy) {
             el.append('<script id="hub-universal-protection-worker">(function(){window.addEventListener("contextmenu",function(e){e.preventDefault();e.stopPropagation();return false;},true);window.addEventListener("keydown",function(e){var k=e.key?e.key.toLowerCase():"";if((e.ctrlKey||e.metaKey)&&["s","p","u","c","a","x"].indexOf(k)!==-1){e.preventDefault();e.stopPropagation();return false;}if(e.key==="F12"||((e.ctrlKey||e.metaKey)&&e.shiftKey&&["i","j","c"].indexOf(k)!==-1)){e.preventDefault();e.stopPropagation();return false;}},true);window.addEventListener("dragstart",function(e){e.preventDefault();return false;},true);window.addEventListener("copy",function(e){e.preventDefault();return false;},true);window.addEventListener("cut",function(e){e.preventDefault();return false;},true);window.addEventListener("selectstart",function(e){e.preventDefault();return false;},true);document.addEventListener("contextmenu",function(e){e.preventDefault();return false;},true);})();</script>', { html: true });
           }
 
@@ -3482,7 +3492,6 @@ Sitemap: https://academichubfaiz.in/sitemap-video.xml
           }
         }
       }).transform(response);
-      }
 
       const htmlHeaders = new Headers(response.headers);
       htmlHeaders.set("Cache-Control", "private, no-cache, no-store, max-age=0, must-revalidate");

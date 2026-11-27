@@ -59,10 +59,21 @@
 
         const purposes = tcData.purpose?.consents;
         const allowsStorage = tcData.vendor?.consents?.[755] === true && purposes?.[1] === true;
+        const allowsPersonalization = allowsStorage && purposes?.[3] === true && purposes?.[4] === true;
+        const allowsAnalytics = allowsStorage && (purposes?.[8] === true || purposes?.[9] === true);
+        gtag('consent', 'update', {
+          'ad_storage': allowsStorage ? 'granted' : 'denied',
+          'ad_user_data': allowsStorage ? 'granted' : 'denied',
+          'ad_personalization': allowsPersonalization ? 'granted' : 'denied',
+          'analytics_storage': allowsAnalytics ? 'granted' : 'denied'
+        });
+        if (allowsAnalytics) {
+          loadGA4();
+        }
         const ads = window.adsbygoogle = window.adsbygoogle || [];
         ads.pauseAdRequests = 1;
         if (allowsStorage) {
-          ads.requestNonPersonalizedAds = purposes[3] === true && purposes[4] === true ? 0 : 1;
+          ads.requestNonPersonalizedAds = allowsPersonalization ? 0 : 1;
           ads.pauseAdRequests = 0;
         }
       });
