@@ -796,18 +796,58 @@
       const rightCol = document.getElementById('matchRight');
       const matchMsg = document.getElementById('matchMsg');
 
+      let selectedMatch = null;
+
+      function handleSocMatchClick(btn) {
+        if (btn.classList.contains('matched')) return;
+        if (!selectedMatch) {
+          btn.classList.add('selected');
+          selectedMatch = btn;
+          matchMsg.textContent = `Selected: "${btn.textContent.trim()}". Now tap its matching pair!`;
+          return;
+        }
+        if (selectedMatch === btn) {
+          btn.classList.remove('selected');
+          selectedMatch = null;
+          matchMsg.textContent = 'Selection cleared. Tap an item to pair.';
+          return;
+        }
+        if (selectedMatch.dataset.side === btn.dataset.side) {
+          selectedMatch.classList.remove('selected');
+          btn.classList.add('selected');
+          selectedMatch = btn;
+          matchMsg.textContent = `Selected: "${btn.textContent.trim()}". Now tap its matching pair on the other side!`;
+          return;
+        }
+        if (selectedMatch.dataset.id === btn.dataset.id) {
+          selectedMatch.classList.remove('selected');
+          selectedMatch.classList.add('matched');
+          btn.classList.add('matched');
+          state.match[btn.dataset.id] = true;
+          const count = Object.keys(state.match).length;
+          matchMsg.textContent = `✅ Matched! (${count} / 6 paired)`;
+          selectedMatch = null;
+          updateScore();
+        } else {
+          btn.classList.add('wrong-flash');
+          selectedMatch.classList.add('wrong-flash');
+          matchMsg.textContent = '❌ Not a match — try another pair!';
+          const prev = selectedMatch;
+          setTimeout(() => {
+            btn.classList.remove('wrong-flash');
+            if (prev) prev.classList.remove('wrong-flash');
+          }, 500);
+        }
+      }
+
       pairs.forEach(p => {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'match-item ml';
         b.textContent = p.left;
         b.dataset.id = p.id;
-        b.addEventListener('click', () => {
-          if (b.classList.contains('matched')) return;
-          leftCol.querySelectorAll('.match-item').forEach(x => x.classList.remove('selected'));
-          b.classList.add('selected');
-          selectedLeft = b;
-        });
+        b.dataset.side = 'left';
+        b.addEventListener('click', () => handleSocMatchClick(b));
         leftCol.appendChild(b);
       });
 
@@ -817,22 +857,8 @@
         b.className = 'match-item ml';
         b.textContent = p.right;
         b.dataset.id = p.id;
-        b.addEventListener('click', () => {
-          if (b.classList.contains('matched') || !selectedLeft) return;
-          if (selectedLeft.dataset.id === b.dataset.id) {
-            selectedLeft.classList.remove('selected');
-            selectedLeft.classList.add('matched');
-            b.classList.add('matched');
-            state.match[p.id] = true;
-            selectedLeft = null;
-            matchMsg.textContent = `✅ Matched! (${Object.keys(state.match).length} / 6 paired)`;
-            updateScore();
-          } else {
-            b.classList.add('wrong-flash');
-            matchMsg.textContent = '❌ Not a match — try another pair!';
-            setTimeout(() => b.classList.remove('wrong-flash'), 500);
-          }
-        });
+        b.dataset.side = 'right';
+        b.addEventListener('click', () => handleSocMatchClick(b));
         rightCol.appendChild(b);
       });
 
@@ -958,37 +984,38 @@
         const resSpan = box.querySelector('.order-res');
         let picked = [];
 
-        function renderChips() {
-          chipsWrap.innerHTML = '';
-          task.shuffled.forEach(label => {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'order-chip ml' + (picked.includes(label) ? ' picked' : '');
-            btn.textContent = label;
-            btn.disabled = picked.includes(label) || state.order[task.id] === true;
-            btn.addEventListener('click', () => {
-              picked.push(label);
-              slotsWrap.innerHTML = picked.map((x, i) => `<span class="slot-pill ml">${i + 1}. ${x}</span>`).join('');
-              renderChips();
-              if (picked.length === task.correct.length) {
-                const ok = picked.every((v, i) => v === task.correct[i]);
-                state.order[task.id] = ok;
-                resSpan.textContent = ok ? '✅ Perfect Sequence!' : '❌ Wrong order — tap Reset to try again.';
-                resSpan.style.color = ok ? '#065f46' : '#991b1b';
-                updateScore();
-              }
-            });
-            chipsWrap.appendChild(btn);
+        task.shuffled.forEach(label => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'order-chip ml';
+          btn.textContent = label;
+          btn.addEventListener('click', () => {
+            if (btn.classList.contains('picked') || state.order[task.id] === true) return;
+            btn.classList.add('picked');
+            btn.disabled = true;
+            picked.push(label);
+            slotsWrap.innerHTML = picked.map((x, i) => `<span class="slot-pill ml">${i + 1}. ${x}</span>`).join('');
+            if (picked.length === task.correct.length) {
+              const ok = picked.every((v, i) => v === task.correct[i]);
+              state.order[task.id] = ok;
+              resSpan.textContent = ok ? '✅ Perfect Sequence!' : '❌ Wrong order — tap Reset to try again.';
+              resSpan.style.color = ok ? '#065f46' : '#991b1b';
+              updateScore();
+            }
           });
-        }
+          chipsWrap.appendChild(btn);
+        });
+
         box.querySelector('[data-reset="1"]').addEventListener('click', () => {
           if (state.order[task.id] === true) return;
           picked = [];
           slotsWrap.innerHTML = '<span style="font-size:0.84rem;color:#64748b;">Tap items above in order...</span>';
           resSpan.textContent = '';
-          renderChips();
+          chipsWrap.querySelectorAll('.order-chip').forEach(b => {
+            b.classList.remove('picked');
+            b.disabled = false;
+          });
         });
-        renderChips();
         orderCont.appendChild(box);
       });
 
