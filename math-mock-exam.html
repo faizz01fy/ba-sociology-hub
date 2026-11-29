@@ -1,0 +1,1167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mathematics Mock Exam · Academic Hub</title>
+<link rel="canonical" href="https://academichubfaiz.in/math-mock-exam">
+<meta name="description" content="Calicut University FYUGP Mathematics Minor / MDC (Numerical Skills) — Timed 30-min theory mock exam with syllabus overview, model questions, and step-by-step solutions.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;color:#0f172a;font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:820px;margin:auto;padding:16px 16px 48px}
+a{color:#2563eb;text-decoration:none}
+a:hover{text-decoration:underline}
+header,.panel,article{border-radius:20px;padding:24px;margin:16px 0;background:#ffffff;box-shadow:0 4px 16px rgba(15,23,42,0.06)}
+header{background:linear-gradient(135deg,#1e3a8a 0%,#2563eb 60%,#0284c7 100%);color:#ffffff;box-shadow:0 10px 25px rgba(15,23,42,0.2)}
+header h1{margin:0 0 8px;font-size:1.6rem;font-weight:800;letter-spacing:-0.02em}
+header p{margin:0;opacity:0.92;font-size:0.95rem}
+.back-link{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:#2563eb;margin-bottom:12px;font-size:0.92rem}
+
+/* Top Sticky Timer */
+.timer {
+  position: sticky;
+  top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: rgba(15, 23, 42, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.3);
+  border: 1.5px solid rgba(129, 140, 248, 0.35);
+  z-index: 100;
+  margin-bottom: 18px;
+  transition: all 0.3s ease;
+}
+.timer[data-urgent="true"] {
+  background: rgba(153, 27, 27, 0.96);
+  border-color: #f87171;
+  animation: pulse-red 1.5s infinite;
+}
+@keyframes pulse-red {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5); }
+  50% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+}
+.clock-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.analog-clock-wrap {
+  width: 48px;
+  height: 48px;
+  flex: none;
+}
+.analog-clock {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.analog-clock .dial-face {
+  fill: #1e1b4b;
+  stroke: #4338ca;
+  stroke-width: 3.5;
+}
+.analog-clock .dial-progress {
+  fill: none;
+  stroke: #38bdf8;
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s linear;
+}
+.analog-clock .hand {
+  stroke: #ffffff;
+  stroke-linecap: round;
+}
+.analog-clock .hand.hour { stroke-width: 3.5; }
+.analog-clock .hand.min { stroke-width: 2.8; }
+.analog-clock .hand.sec { stroke: #f43f5e; stroke-width: 1.5; }
+.analog-clock .tick { stroke: rgba(255,255,255,0.3); stroke-width: 1.5; }
+.analog-clock .center-cap { fill: #38bdf8; }
+.clock-info { display: flex; flex-direction: column; }
+.clock-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: #93c5fd;
+}
+.timer[data-urgent="true"] .clock-label { color: #fecdd3; }
+.clock-digits {
+  font: 800 1.45rem/1.1 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* Module Selector Tabs */
+.module-nav-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 14px;
+  width: 100%;
+}
+@media (min-width: 641px) {
+  .module-nav-tabs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.module-tab-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 52px;
+  text-align: left;
+}
+.module-tab-btn:hover {
+  border-color: #93c5fd;
+  background: #f8fafc;
+}
+.module-tab-btn.active {
+  border-color: #2563eb;
+  background: #eff6ff;
+  color: #1d4ed8;
+  box-shadow: 0 2px 8px rgba(37,99,235,0.15);
+}
+.module-tab-btn .mod-num {
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #64748b;
+}
+.module-tab-btn.active .mod-num {
+  color: #2563eb;
+}
+.module-tab-btn .mod-name {
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+/* Exam Stepper Tabs */
+.exam-nav-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 16px;
+  width: 100%;
+}
+@media (min-width: 641px) {
+  .exam-nav-tabs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.tab-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #e2e8f0;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 46px;
+}
+.tab-btn:hover {
+  background: #f1f5f9;
+}
+.tab-btn.active {
+  border-color: #2563eb;
+  background: #ffffff;
+  color: #1d4ed8;
+  box-shadow: 0 2px 8px rgba(37,99,235,0.12);
+}
+.tab-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #64748b;
+}
+.tab-btn.active .tab-badge {
+  color: #2563eb;
+}
+
+/* Glance Card */
+.glance-card {
+  background: #f8fafc;
+  border-radius: 14px;
+  padding: 18px;
+  border: 1px solid #e2e8f0;
+  margin-bottom: 18px;
+}
+.glance-card h3 {
+  margin: 0 0 6px;
+  font-size: 1.12rem;
+  color: #0f172a;
+}
+.glance-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 14px;
+}
+@media (min-width: 641px) {
+  .glance-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.glance-item {
+  background: #ffffff;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+}
+.glance-item strong {
+  display: block;
+  font-size: 0.92rem;
+  color: #1e293b;
+  margin-bottom: 4px;
+}
+.glance-item p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: #475569;
+  line-height: 1.45;
+}
+
+/* Question Cards */
+.question-card {
+  margin-bottom: 20px;
+}
+.q-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 0.78rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+  border: 1px solid #bfdbfe;
+}
+.q-title {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 8px;
+  line-height: 1.4;
+}
+.q-translation {
+  font-size: 0.95rem;
+  color: #4338ca;
+  background: #eef2ff;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin: 0 0 16px;
+  line-height: 1.5;
+  border-left: 3px solid #6366f1;
+}
+.answer-textarea {
+  width: 100%;
+  min-height: 160px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1.5px solid #cbd5e1;
+  font-family: inherit;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  resize: vertical;
+  background: #fff;
+  transition: border-color 0.2s;
+}
+.answer-textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+}
+.word-counter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #64748b;
+  margin-top: 6px;
+}
+.word-counter.warning {
+  color: #d97706;
+}
+.word-counter.good {
+  color: #059669;
+}
+
+/* Action Buttons */
+.btn-primary {
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 22px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-primary:hover {
+  background: #1d4ed8;
+}
+.btn-secondary {
+  background: #f1f5f9;
+  color: #334155;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-secondary:hover {
+  background: #e2e8f0;
+}
+
+/* Model Answer Box */
+.model-answer-box {
+  margin-top: 18px;
+  padding: 16px;
+  background: #f8fafc;
+  border-radius: 12px;
+  border: 1.5px solid #e2e8f0;
+}
+.model-answer-box h4 {
+  margin: 0 0 10px;
+  font-size: 0.96rem;
+  color: #1e293b;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.model-content {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #334155;
+  white-space: pre-line;
+}
+
+/* Report Section */
+.report-top-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+@media (min-width: 641px) {
+  .report-top-stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.report-stat-box {
+  background: #f8fafc;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1.5px solid #e2e8f0;
+  text-align: center;
+}
+.report-stat-box .stat-val {
+  display: block;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #1d4ed8;
+  margin-bottom: 4px;
+}
+.report-stat-box .stat-lbl {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+}
+.report-instructions {
+  background: #eff6ff;
+  border-radius: 14px;
+  padding: 18px;
+  border: 1.5px solid #bfdbfe;
+  color: #1e3a8a;
+  margin-bottom: 20px;
+}
+.report-instructions h4 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+</style>
+</head>
+<body>
+<main>
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
+  <a href="/#tests" class="back-link" style="margin-bottom:0;">← Practice tests</a>
+  <span style="font-size:0.86rem;font-weight:700;color:#64748b;">Calicut University FYUGP 2026</span>
+</div>
+<header>
+  <h1 id="header-title">Mathematics Mock Exam · Module 1 (Numerical Skills)</h1>
+  <p id="header-subtitle">Calicut University FYUGP · Number Systems, Progressions & Divisibility · 25 Marks · 30 min</p>
+</header>
+
+<!-- Module Selector Tabs -->
+<nav class="module-nav-tabs" id="module-tabs" aria-label="Course Modules">
+  <button type="button" class="module-tab-btn active" data-module="1" id="mod-btn-1">
+    <span class="mod-num">Module 1</span>
+    <span class="mod-name">Numerical Skills</span>
+  </button>
+  <button type="button" class="module-tab-btn" data-module="2" id="mod-btn-2">
+    <span class="mod-num">Module 2</span>
+    <span class="mod-name">Commercial Math</span>
+  </button>
+  <button type="button" class="module-tab-btn" data-module="3" id="mod-btn-3">
+    <span class="mod-num">Module 3</span>
+    <span class="mod-name">Ratios & Work</span>
+  </button>
+  <button type="button" class="module-tab-btn" data-module="4" id="mod-btn-4">
+    <span class="mod-num">Module 4</span>
+    <span class="mod-name">Algebra & Logarithms</span>
+  </button>
+</nav>
+
+<!-- Sticky Timer & Clock Bar -->
+<div class="timer" id="clock" hidden>
+  <div class="clock-left">
+    <div class="analog-clock-wrap" aria-hidden="true">
+      <svg class="analog-clock" viewBox="0 0 100 100" width="48" height="48">
+        <circle cx="50" cy="50" r="44" class="dial-face" />
+        <circle cx="50" cy="50" r="44" class="dial-progress" id="dial-progress" />
+        <line x1="50" y1="9" x2="50" y2="15" class="tick" />
+        <line x1="91" y1="50" x2="85" y2="50" class="tick" />
+        <line x1="50" y1="91" x2="50" y2="85" class="tick" />
+        <line x1="9" y1="50" x2="15" y2="50" class="tick" />
+        <line id="clock-hour" x1="50" y1="50" x2="50" y2="28" class="hand hour" />
+        <line id="clock-min" x1="50" y1="50" x2="50" y2="18" class="hand min" />
+        <line id="clock-sec" x1="50" y1="50" x2="50" y2="14" class="hand sec" />
+        <circle cx="50" cy="50" r="3.5" class="center-cap" />
+      </svg>
+    </div>
+    <div class="clock-info">
+      <span class="clock-label" id="clock-label">Time remaining</span>
+      <strong class="clock-digits" id="clock-digits" role="timer" aria-labelledby="clock-label">30:00</strong>
+    </div>
+  </div>
+  <div class="clock-right" id="timer-active-tab-title" style="font-weight:700;font-size:0.86rem;color:#cbd5e1;">
+    Tab 1 of 4
+  </div>
+</div>
+
+<!-- Tab Navigation Header -->
+<nav class="exam-nav-tabs" id="exam-tabs" aria-label="Mock Exam Stepper Tabs">
+  <button type="button" class="tab-btn active" data-tab="0" id="tab-btn-0">
+    <span>📖 Module 1 Glance</span>
+    <span class="tab-badge">Start</span>
+  </button>
+  <button type="button" class="tab-btn" data-tab="1" id="tab-btn-1">
+    <span>✍️ Question 1</span>
+    <span class="tab-badge">5 Marks</span>
+  </button>
+  <button type="button" class="tab-btn" data-tab="2" id="tab-btn-2">
+    <span>✍️ Question 2</span>
+    <span class="tab-badge">5 Marks</span>
+  </button>
+  <button type="button" class="tab-btn" data-tab="3" id="tab-btn-3">
+    <span>📝 Essay Question 3</span>
+    <span class="tab-badge">15 Marks</span>
+  </button>
+  <button type="button" class="tab-btn" data-tab="4" id="tab-btn-4" hidden>
+    <span>📊 Exam Report</span>
+    <span class="tab-badge">Result</span>
+  </button>
+</nav>
+
+<!-- TAB 0: GLANCE & OVERVIEW -->
+<section class="panel tab-pane" id="pane-tab-0">
+  <div class="glance-card" id="module-glance-card">
+    <!-- Injected dynamically -->
+  </div>
+
+  <section class="answer-instructions" style="background:#f8fafc;border-radius:14px;padding:18px;margin-bottom:18px;border:1px solid #e2e8f0;">
+    <h3 style="margin:0 0 10px;color:#0f172a;font-size:1.05rem;">How to answer <span lang="ml" style="color:#2563eb;">· എങ്ങനെ ഉത്തരം നൽകാം</span></h3>
+    <ul style="margin:0 0 10px;padding-left:20px;font-size:0.92rem;line-height:1.6;">
+      <li><strong>Format:</strong> 2 Short Questions (5 Marks each · ~80–120 words) + 1 Comprehensive Essay (15 Marks · ~250–400 words) = 25 Total Marks.</li>
+      <li><strong>Time Limit:</strong> 30 Minutes countdown with sticky clock at the top.</li>
+      <li><strong>Self-Evaluation &amp; Model Answers:</strong> After typing your answer, toggle the Model Answer to inspect the step-by-step scoring rubric, equations, and key points.</li>
+    </ul>
+  </section>
+
+  <div style="text-align:right;">
+    <button type="button" class="btn-primary" id="start-exam-btn" style="font-size:1.05rem;padding:14px 28px;">
+      Start Exam (Go to Question 1) →
+    </button>
+  </div>
+</section>
+
+<!-- FORM FOR QUESTIONS (TABS 1, 2, 3) -->
+<form id="exam" onsubmit="event.preventDefault();">
+  <div id="question-panes-container"></div>
+</form>
+
+<!-- TAB 4: FINAL EXAM REPORT -->
+<section class="panel tab-pane" id="pane-tab-4" hidden>
+  <div class="quiz-report-summary">
+    <div class="report-top-stats">
+      <div class="report-stat-box">
+        <span class="stat-val" id="report-total-score">0 / 25</span>
+        <span class="stat-lbl">Total Marks</span>
+      </div>
+      <div class="report-stat-box">
+        <span class="stat-val" id="report-percentage">0%</span>
+        <span class="stat-lbl">Percentage</span>
+      </div>
+      <div class="report-stat-box">
+        <span class="stat-val" id="report-time-taken">--:--</span>
+        <span class="stat-lbl">Time Used</span>
+      </div>
+      <div class="report-stat-box">
+        <span class="stat-val" id="report-grade">--</span>
+        <span class="stat-lbl">Grade</span>
+      </div>
+    </div>
+
+    <div class="report-instructions">
+      <h4>📋 Calicut University Evaluation Rubric &amp; Feedback Guide</h4>
+      <p id="report-rubric-en"></p>
+      <p id="report-rubric-ml" lang="ml" style="margin-top:8px;"></p>
+    </div>
+
+    <div id="report-answers-breakdown"></div>
+
+    <div style="text-align:center;margin-top:24px;">
+      <button type="button" class="btn-primary" id="restart-exam-btn">
+        🔄 Retake / Practice Another Module
+      </button>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+const MODULES_DATA = {
+  "1": {
+    "tab_name": "Numerical Skills",
+    "title": "Mathematics Mock Exam · Module 1 (Numerical Skills)",
+    "subtitle": "Calicut University FYUGP · Number Systems, Progressions & Divisibility · 25 Marks · 30 min",
+    "glanceTitle": "📖 Module 1: Numerical Skills & Number Theory",
+    "glanceSubtitle": "· പ്രധാന ഭാഗങ്ങൾ ഒറ്റനോട്ടത്തിൽ",
+    "glanceIntro": "Essential mathematical principles from Module 1 for rapid review before attempting the mock exam:",
+    "glanceItems": [
+      {
+        "title": "1. Number System Classification",
+        "desc": "Natural Numbers (N), Whole Numbers (W), Integers (Z), Rational Numbers (Q) as p/q (q != 0), and Real Numbers (R). Understanding Place Value vs Face Value."
+      },
+      {
+        "title": "2. Primes, Coprimes & Divisibility",
+        "desc": "Primes have only two factors (1 and itself). Coprime pairs share HCF = 1. Divisibility tests for 2, 3, 4, 5, 8, 9, and alternating sum rule for 11."
+      },
+      {
+        "title": "3. Arithmetic Progression (AP)",
+        "desc": "Sequence with constant common difference d = a_(k+1) - a_k. nth term: a_n = a + (n-1)d. Sum of n terms: S_n = (n/2)[2a + (n-1)d] = (n/2)(a + l)."
+      },
+      {
+        "title": "4. Geometric Progression (GP) & Fractions",
+        "desc": "Sequence with common ratio r = a_(k+1)/a_k. nth term: a_n = a*r^(n-1). Sum: S_n = a(r^n - 1)/(r - 1). Proper, improper fractions and recurring decimals conversion."
+      }
+    ],
+    "rubricEn": "Short answers (5 Marks) require precise formulas and step-by-step arithmetic deductions. The 15-mark essay requires comprehensive proofs, definitions, and complete numerical verification.",
+    "rubricMl": "5 മാർക്കിന്റെ ചോദ്യങ്ങൾക്ക് കൃത്യമായ സൂത്രവാക്യങ്ങളും കണക്കുകൂട്ടൽ ഘട്ടങ്ങളും ആവശ്യമാണ്. 15 മാർക്ക് ഉപന്യാസത്തിൽ തിയറിയും പ്രായോഗിക കണക്കുകളും വിശദമായി പ്രതിപാദിക്കണം.",
+    "questions": [
+      {
+        "id": 0,
+        "module": 1,
+        "marks": 5,
+        "targetWords": 90,
+        "type": "short_problem",
+        "en": "State the divisibility rules for 9 and 11. Test whether 13,310 and 2,547 are divisible by 11 and 9 respectively, showing complete working.",
+        "ml": "9, 11 എന്നിവയുടെ ഭാഗനീയതാ നിയമങ്ങൾ പ്രസ്താവിക്കുക. 13,310 എന്ന സംഖ്യ 11 കൊണ്ടും, 2,547 എന്ന സംഖ്യ 9 കൊണ്ടും നിശ്ശേഷം ഹരിക്കാൻ കഴിയുമോ എന്ന് പരിശോധിച്ച് എഴുതുക.",
+        "modelAnswer": {
+          "en": "1. Divisibility Rule for 9: A number is divisible by 9 if the sum of all its digits is divisible by 9.\n- For 2,547: Sum of digits = 2 + 5 + 4 + 7 = 18. Since 18 is divisible by 9 (18 / 9 = 2), 2,547 is divisible by 9.\n\n2. Divisibility Rule for 11: A number is divisible by 11 if the difference between the sum of digits at odd places and the sum of digits at even places is 0 or a multiple of 11.\n- For 13,310 (from right to left):\nOdd places (1st, 3rd, 5th digits): 0 + 3 + 1 = 4\nEven places (2nd, 4th digits): 1 + 3 = 4\nDifference = 4 - 4 = 0.\nSince the difference is 0, 13,310 is divisible by 11.",
+          "ml": "1. 9 ന്റെ ഭാഗനീയതാ നിയമം: ഒരു സംഖ്യയിലെ എല്ലാ അക്കങ്ങളുടെയും തുക 9 ന്റെ ഗുണിതമാണെങ്കിൽ ആ സംഖ്യയെ 9 കൊണ്ട് നിശ്ശേഷം ഹരിക്കാം. (2 + 5 + 4 + 7 = 18. 18 നെ 9 കൊണ്ട് ഹരിക്കാം, അതിനാൽ 2,547 നെ 9 കൊണ്ട് ഹരിക്കാം).\n2. 11 ന്റെ ഭാഗനീയതാ നിയമം: ഒറ്റ സ്ഥാനങ്ങളിലെ അക്കങ്ങളുടെ തുകയും ഇരട്ട സ്ഥാനങ്ങളിലെ അക്കങ്ങളുടെ തുകയും തമ്മിലുള്ള വ്യത്യാസം പൂജ്യമോ 11 ന്റെ ഗുണിതമോ ആണെങ്കിൽ ആ സംഖ്യയെ 11 കൊണ്ട് ഹരിക്കാം. (13,310 ൽ വ്യത്യാസം = 4 - 4 = 0, അതിനാൽ 11 കൊണ്ട് ഹരിക്കാം)."
+        }
+      },
+      {
+        "id": 1,
+        "module": 1,
+        "marks": 5,
+        "targetWords": 90,
+        "type": "short_problem",
+        "en": "Find the 20th term and the sum of the first 25 terms of the Arithmetic Progression (AP): 5, 9, 13, 17, ...",
+        "ml": "5, 9, 13, 17, ... എന്ന സമാന്തര ശ്രേണിയുടെ 20-ാം പദവും ആദ്യ 25 പദങ്ങളുടെ തുകയും കാണുക.",
+        "modelAnswer": {
+          "en": "Given AP: 5, 9, 13, 17, ...\nFirst term (a) = 5\nCommon difference (d) = 9 - 5 = 4\n\n1. Finding the 20th term (a_20):\nFormula: a_n = a + (n - 1)d\na_20 = 5 + (20 - 1) * 4\na_20 = 5 + (19 * 4) = 5 + 76 = 81.\n\n2. Finding the sum of the first 25 terms (S_25):\nFormula: S_n = (n / 2) * [2a + (n - 1)d]\nS_25 = (25 / 2) * [2(5) + (25 - 1) * 4]\nS_25 = (25 / 2) * [10 + 24 * 4] = (25 / 2) * [10 + 96] = (25 / 2) * 106\nS_25 = 25 * 53 = 1,325.\n\nFinal Result: The 20th term is 81 and the sum of first 25 terms is 1,325.",
+          "ml": "തന്നിരിക്കുന്ന AP: 5, 9, 13, 17, ...\nആദ്യ പദം (a) = 5, പൊതുവ്യത്യാസം (d) = 4.\n1. 20-ാം പദം a_20 = a + (n - 1)d = 5 + (19 * 4) = 5 + 76 = 81.\n2. ആദ്യ 25 പദങ്ങളുടെ തുക S_25 = (25 / 2) * [2(5) + 24 * 4] = (25 / 2) * 106 = 25 * 53 = 1,325."
+        }
+      },
+      {
+        "id": 2,
+        "module": 1,
+        "marks": 15,
+        "targetWords": 300,
+        "type": "essay_problem",
+        "en": "Elaborate on Arithmetic Progression (AP) and Geometric Progression (GP). Derive the formula for the sum of n terms of an AP. Solve: If the 4th term of an AP is 14 and the 12th term is 70, determine the first term, common difference, the 30th term, and the sum of the first 20 terms.",
+        "ml": "സമാന്തര ശ്രേണിയും (AP) ഗുണോത്തര ശ്രേണിയും (GP) താരതമ്യം ചെയ്യുക. സമാന്തര ശ്രേണിയുടെ ആദ്യ n പദങ്ങളുടെ തുക കാണാനുള്ള സമവാക്യം തെളിയിക്കുക. ഒരു സമാന്തര ശ്രേണിയുടെ 4-ാം പദം 14-ഉം 12-ാം പദം 70-ഉം ആണെങ്കിൽ, ആദ്യ പദം, പൊതുവ്യത്യാസം, 30-ാം പദം, ആദ്യ 20 പദങ്ങളുടെ തുക എന്നിവ കണ്ടെത്തുക.",
+        "modelAnswer": {
+          "en": "PART 1: Theoretical Comparison of AP and GP\n- Arithmetic Progression (AP): A sequence where consecutive terms differ by a constant value called common difference (d = a_(k+1) - a_k). General form: a, a+d, a+2d, ...\n- Geometric Progression (GP): A sequence where each term after the first is obtained by multiplying the previous term by a fixed non-zero ratio (r = a_(k+1) / a_k). General form: a, ar, ar^2, ...\n\nPART 2: Derivation of Sum of n terms of an AP\nLet S_n = a + (a+d) + (a+2d) + ... + (l-d) + l (Equation 1)\nWriting the terms in reverse order:\nS_n = l + (l-d) + (l-2d) + ... + (a+d) + a (Equation 2)\nAdding Equations 1 and 2 term-by-term:\n2 * S_n = (a + l) + (a + l) + ... (n times)\n2 * S_n = n * (a + l)\nTherefore, S_n = (n / 2) * (a + l)\nSince last term l = a + (n - 1)d, substituting gives:\nS_n = (n / 2) * [2a + (n - 1)d]. (Hence Derived)\n\nPART 3: Numerical Problem Resolution\nGiven:\n- 4th term: a_4 = a + 3d = 14  --> (Eq. A)\n- 12th term: a_12 = a + 11d = 70 --> (Eq. B)\n\nSubtract Eq. A from Eq. B:\n(a + 11d) - (a + 3d) = 70 - 14\n8d = 56 ==> d = 7.\n\nSubstitute d = 7 into Eq. A:\na + 3(7) = 14 ==> a + 21 = 14 ==> a = 14 - 21 = -7.\n\n1. First Term (a) = -7, Common Difference (d) = 7.\n2. 30th Term (a_30) = a + 29d = -7 + 29(7) = -7 + 203 = 196.\n3. Sum of first 20 terms (S_20) = (20 / 2) * [2(-7) + (20 - 1) * 7]\n= 10 * [-14 + 19 * 7] = 10 * [-14 + 133] = 10 * 119 = 1,190.\n\nFinal Answers: a = -7, d = 7, a_30 = 196, S_20 = 1,190.",
+          "ml": "ഭാഗം 1: AP, GP താരതമ്യം - സമാന്തര ശ്രേണിയിൽ ഓരോ പദത്തോടും ഒരു സ്ഥിരസംഖ്യ (പൊതുവ്യത്യാസം d) കൂട്ടുന്നു. ഗുണോത്തര ശ്രേണിയിൽ സ്ഥിരസംഖ്യ (പൊതു അനുപാതം r) കൊണ്ട് ഗുണിക്കുന്നു.\nഭാഗം 2: സമവാക്യ രൂപീകരണം - S_n നേരെയും തിരികെയും എഴുതി കൂട്ടുമ്പോൾ 2*S_n = n*(a + l) എന്ന് ലഭിക്കുന്നു. l = a + (n-1)d ചേർക്കുമ്പോൾ S_n = (n/2)[2a + (n-1)d] എന്ന് തെളിയുന്നു.\nഭാഗം 3: കണക്കുകൂട്ടൽ - a + 3d = 14, a + 11d = 70. കുറയ്ക്കുമ്പോൾ 8d = 56, d = 7. a = -7. a_30 = 196, S_20 = 1,190."
+        }
+      }
+    ]
+  },
+  "2": {
+    "tab_name": "Commercial Math",
+    "title": "Mathematics Mock Exam · Module 2 (Commercial Math)",
+    "subtitle": "Calicut University FYUGP · Percentages, Profit & Loss, Simple & Compound Interest · 25 Marks · 30 min",
+    "glanceTitle": "📖 Module 2: Commercial & Financial Mathematics",
+    "glanceSubtitle": "· പ്രധാന ഭാഗങ്ങൾ ഒറ്റനോട്ടത്തിൽ",
+    "glanceIntro": "Key commercial formulas for profit calculations and financial interest structures:",
+    "glanceItems": [
+      {
+        "title": "1. Percentage & Multipliers",
+        "desc": "Conversion between fractions, decimals, and percentage. Multiplier for x% increase = (1 + x/100); multiplier for x% decrease = (1 - x/100)."
+      },
+      {
+        "title": "2. Profit, Loss & Discount",
+        "desc": "Profit = SP - CP; Loss = CP - SP. Profit% = (Profit/CP)*100; Loss% = (Loss/CP)*100. Marked Price (MP) and Discount = MP - SP."
+      },
+      {
+        "title": "3. Simple Interest (SI)",
+        "desc": "SI = (P * R * T) / 100, where P = Principal, R = Annual Rate %, T = Time in years. Total Amount A = P + SI."
+      },
+      {
+        "title": "4. Compound Interest (CI)",
+        "desc": "A = P * (1 + R/100)^n. CI = A - P. For half-yearly compounding: R becomes R/2 and n becomes 2n. Difference between CI and SI for 2 years = P*(R/100)^2."
+      }
+    ],
+    "rubricEn": "Calculations must show clear steps: identifying Principal, Rate, Time, applying formulas, and stating units (₹).",
+    "rubricMl": "മുതൽ (Principal), പലിശനിരക്ക് (Rate), കാലാവധി (Time) എന്നിവ കൃത്യമായി രേഖപ്പെടുത്തി ഫോർമുലയിലൂടെ സ്റ്റെപ്പുകൾ വ്യക്തമാക്കണം.",
+    "questions": [
+      {
+        "id": 0,
+        "module": 2,
+        "marks": 5,
+        "targetWords": 80,
+        "type": "short_problem",
+        "en": "A shopkeeper purchases a computer tablet for ₹12,000 and sells it for ₹14,400. Calculate the profit and profit percentage.",
+        "ml": "ഒരു കടക്കാരൻ ₹12,000-ന് വാങ്ങിയ ഒരു കമ്പ്യൂട്ടർ ടാബ്‌ലെറ്റ് ₹14,400-ന് വിൽക്കുന്നു. ലാഭവും ലാഭശതമാനവും കണക്കാക്കുക.",
+        "modelAnswer": {
+          "en": "Cost Price (CP) = ₹12,000\nSelling Price (SP) = ₹14,400\n\n1. Profit = SP - CP\nProfit = ₹14,400 - ₹12,000 = ₹2,400.\n\n2. Profit Percentage = (Profit / CP) * 100\nProfit % = (2,400 / 12,000) * 100\nProfit % = (1 / 5) * 100 = 20%.\n\nFinal Answer: Profit is ₹2,400 and Profit Percentage is 20%.",
+          "ml": "വാങ്ങിയ വില (CP) = ₹12,000, വിറ്റ വില (SP) = ₹14,400.\nലാഭം = SP - CP = 14,400 - 12,000 = ₹2,400.\nലാഭശതമാനം = (ലാഭം / CP) * 100 = (2,400 / 12,000) * 100 = 20%."
+        }
+      },
+      {
+        "id": 1,
+        "module": 2,
+        "marks": 5,
+        "targetWords": 90,
+        "type": "short_problem",
+        "en": "Calculate the Simple Interest and total maturity amount on a principal of ₹25,000 invested at 8% annual interest for 3 years and 6 months.",
+        "ml": "₹25,000 രൂപയ്ക്ക് പ്രതിവർഷം 8% നിരക്കിൽ 3 വർഷവും 6 മാസത്തേക്കും ലഭിക്കുന്ന സാധാരണ പലിശയും മൊത്തം തുകയും കണക്കാക്കുക.",
+        "modelAnswer": {
+          "en": "Principal (P) = ₹25,000\nRate of Interest (R) = 8% per annum\nTime (T) = 3 years 6 months = 3.5 years (or 7/2 years)\n\n1. Simple Interest (SI) formula: SI = (P * R * T) / 100\nSI = (25,000 * 8 * 3.5) / 100\nSI = 250 * 28 = ₹7,000.\n\n2. Total Maturity Amount (A) = P + SI\nA = ₹25,000 + ₹7,000 = ₹32,000.\n\nFinal Answer: The Simple Interest is ₹7,000 and the total maturity amount is ₹32,000.",
+          "ml": "മുതൽ (P) = ₹25,000, നിരക്ക് (R) = 8%, കാലാവധി (T) = 3.5 വർഷം.\nസാധാരണ പലിശ SI = (P * R * T) / 100 = (25,000 * 8 * 3.5) / 100 = ₹7,000.\nമൊത്തം തുക A = P + SI = 25,000 + 7,000 = ₹32,000."
+        }
+      },
+      {
+        "id": 2,
+        "module": 2,
+        "marks": 15,
+        "targetWords": 300,
+        "type": "essay_problem",
+        "en": "Explain the structural differences between Simple Interest and Compound Interest. Derive the Compound Interest formula for annual compounding. Problem: A person deposits ₹40,000 in a fixed deposit scheme at 10% interest per annum for 3 years. Compute: (a) Simple Interest, (b) Compound Interest compounded annually, and (c) the difference between Compound Interest and Simple Interest.",
+        "ml": "സാധാരണ പലിശയും കൂട്ടുപലിശയും തമ്മിലുള്ള അടിസ്ഥാന വ്യത്യാസങ്ങൾ വിശദീകരിക്കുക. വാർഷിക കൂട്ടുപലിശയുടെ സമവാക്യം രൂപീകരിക്കുക. ₹40,000 രൂപ 10% വാർഷിക പലിശനിരക്കിൽ 3 വർഷത്തേക്ക് നിക്ഷേപിച്ചാൽ ലഭിക്കുന്ന: (a) സാധാരണ പലിശ, (b) കൂട്ടുപലിശ, (c) ഇവ തമ്മിലുള്ള വ്യത്യാസം എന്നിവ കണ്ടെത്തുക.",
+        "modelAnswer": {
+          "en": "PART 1: Concepts and Formula Derivation\n- In Simple Interest, interest is computed strictly on the initial principal throughout the tenure.\n- In Compound Interest, interest earned in each period is added to the principal to form the new principal for the subsequent period (\"interest on interest\").\n- Derivation: At end of Year 1, A_1 = P(1 + R/100). For Year 2, principal is A_1, so A_2 = A_1(1 + R/100) = P(1 + R/100)^2. By induction for n years: A = P(1 + R/100)^n.\n\nPART 2: Numerical Computations\nGiven: P = ₹40,000, R = 10% per annum, T = 3 years.\n\n(a) Simple Interest (SI):\nSI = (P * R * T) / 100\nSI = (40,000 * 10 * 3) / 100 = ₹12,000.\n\n(b) Compound Interest (CI):\nTotal Amount A = P * (1 + R/100)^n\nA = 40,000 * (1 + 10/100)^3 = 40,000 * (1.1)^3\nA = 40,000 * 1.331 = ₹53,240.\nCompound Interest (CI) = A - P = ₹53,240 - ₹40,000 = ₹13,240.\n\n(c) Difference between CI and SI:\nDifference = CI - SI = ₹13,240 - ₹12,000 = ₹1,240.\n(Verification using 3-year formula: P*(R/100)^2 * (3 + R/100) = 40,000 * 0.01 * 3.1 = 400 * 3.1 = ₹1,240).\n\nFinal Answers: (a) SI = ₹12,000; (b) CI = ₹13,240; (c) Difference = ₹1,240.",
+          "ml": "സാധാരണ പലിശയിൽ മുതലിന്മേൽ മാത്രമേ പലിശ കണക്കാക്കൂ. കൂട്ടുപലിശയിൽ പലിശ മുതലിനോട് ചേർത്ത് അടുത്ത കാലയളവിലേക്ക് കണക്കാക്കുന്നു. തുക A = P(1 + R/100)^n.\n(a) സാധാരണ പലിശ = ₹12,000.\n(b) കൂട്ടുപലിശ A = 40,000 * (1.1)^3 = 53,240. CI = 53,240 - 40,000 = ₹13,240.\n(c) വ്യത്യാസം = 13,240 - 12,000 = ₹1,240."
+        }
+      }
+    ]
+  },
+  "3": {
+    "tab_name": "Ratios & Work",
+    "title": "Mathematics Mock Exam · Module 3 (Ratios, Averages & Work)",
+    "subtitle": "Calicut University FYUGP · Ratio & Proportion, Time & Work, Speed & Distance · 25 Marks · 30 min",
+    "glanceTitle": "📖 Module 3: Quantitative Ratios, Work & Speed",
+    "glanceSubtitle": "· പ്രധാന ഭാഗങ്ങൾ ഒറ്റനോട്ടത്തിൽ",
+    "glanceIntro": "Fundamental formulas for ratio division, rate of work, and motion mechanics:",
+    "glanceItems": [
+      {
+        "title": "1. Ratio & Proportion Properties",
+        "desc": "If a:b = c:d, then product of extremes = product of means (ad = bc). Inverse ratio and continuous compounding."
+      },
+      {
+        "title": "2. Averages & Weighted Mean",
+        "desc": "Average = (Sum of observations) / (Total number of observations). Weighted average = (w1*x1 + w2*x2)/(w1 + w2)."
+      },
+      {
+        "title": "3. Time & Work Axiom",
+        "desc": "If a worker finishes work in D days, 1 day work = 1/D. Combined work of A and B = 1/A + 1/B = (A+B)/(AB)."
+      },
+      {
+        "title": "4. Speed, Distance & Time Relations",
+        "desc": "Distance = Speed * Time. Conversion: 1 km/h = 5/18 m/s. Average speed for equal distance round trip = 2xy / (x + y)."
+      }
+    ],
+    "rubricEn": "Formulate clear algebraic fractions for work rate and ratio division. Show all conversions (km/h to m/s) explicitly.",
+    "rubricMl": "ജോലി നിരക്ക്, വേഗത എന്നിവയുടെ സമവാക്യങ്ങൾ കൃത്യമായി പ്രയോഗിച്ച് ഘട്ടങ്ങൾ വിശദീകരിക്കണം.",
+    "questions": [
+      {
+        "id": 0,
+        "module": 3,
+        "marks": 5,
+        "targetWords": 90,
+        "type": "short_problem",
+        "en": "A sum of ₹18,000 is divided among three partners X, Y, and Z in the ratio 3 : 4 : 5. Calculate the exact monetary share of each partner.",
+        "ml": "₹18,000 രൂപ X, Y, Z എന്നീ മൂന്ന് പങ്കാളികൾക്കായി 3 : 4 : 5 എന്ന അനുപാതത്തിൽ വീതിക്കുന്നു. ഓരോരുത്തർക്കും ലഭിക്കുന്ന വിഹിതം കൃത്യമായി കണ്ടെത്തുക.",
+        "modelAnswer": {
+          "en": "Given ratio = 3 : 4 : 5\nTotal ratio parts = 3 + 4 + 5 = 12 parts\nTotal sum to be divided = ₹18,000\n\n1. Value of 1 part = 18,000 / 12 = ₹1,500\n\n2. Share of X = 3 * 1,500 = ₹4,500\n3. Share of Y = 4 * 1,500 = ₹6,000\n4. Share of Z = 5 * 1,500 = ₹7,500\n\nVerification: 4,500 + 6,000 + 7,500 = ₹18,000.\nFinal Answer: X receives ₹4,500, Y receives ₹6,000, and Z receives ₹7,500.",
+          "ml": "ആകെ അനുപാത ഭാഗങ്ങൾ = 3 + 4 + 5 = 12.\nഒരു ഭാഗത്തിന്റെ വില = 18,000 / 12 = ₹1,500.\nX-ന്റെ വിഹിതം = 3 * 1,500 = ₹4,500.\nY-ന്റെ വിഹിതം = 4 * 1,500 = ₹6,000.\nZ-ന്റെ വിഹിതം = 5 * 1,500 = ₹7,500."
+        }
+      },
+      {
+        "id": 1,
+        "module": 3,
+        "marks": 5,
+        "targetWords": 90,
+        "type": "short_problem",
+        "en": "A motorist travels from Town A to Town B at a speed of 60 km/h and returns along the same route at 40 km/h. Find the average speed for the entire round trip.",
+        "ml": "ഒരു യാത്രക്കാരൻ A-യിൽ നിന്ന് B-യിലേക്ക് മണിക്കൂറിൽ 60 കി.മീ വേഗതയിൽ സഞ്ചരിക്കുകയും, തിരികെ അതേ വഴിയിലൂടെ മണിക്കൂറിൽ 40 കി.മീ വേഗതയിൽ വരികയും ചെയ്യുന്നു. മുഴുവൻ യാത്രയുടെയും ശരാശരി വേഗത കണ്ടെത്തുക.",
+        "modelAnswer": {
+          "en": "Let the one-way distance between Town A and Town B be d km.\nTotal distance for round trip = d + d = 2d km.\n\n1. Time taken for onward journey (t_1) = Distance / Speed = d / 60 hours.\n2. Time taken for return journey (t_2) = d / 40 hours.\n\n3. Total time taken (T) = d/60 + d/40 = (2d + 3d) / 120 = 5d / 120 = d / 24 hours.\n\n4. Average Speed = Total Distance / Total Time\nAverage Speed = 2d / (d / 24) = 2 * 24 = 48 km/h.\n\n(Shortcut verification: 2xy / (x + y) = (2 * 60 * 40) / (60 + 40) = 4,800 / 100 = 48 km/h).\nFinal Answer: The average speed is 48 km/h.",
+          "ml": "ശരാശരി വേഗത = ആകെ ദൂരം / ആകെ സമയം.\nസമവാക്യം = 2xy / (x + y) = (2 * 60 * 40) / (60 + 40) = 4,800 / 100 = 48 കി.മീ/മണിക്കൂർ."
+        }
+      },
+      {
+        "id": 2,
+        "module": 3,
+        "marks": 15,
+        "targetWords": 300,
+        "type": "essay_problem",
+        "en": "Discuss the mathematical foundations of Time & Work, Unitary Method, and Pipe Flow Mechanics. Problem: Worker A can complete a construction project in 12 days, Worker B can complete the same project in 15 days, and Worker C can complete it in 20 days. (a) If all three work together, how many days will they take to complete the project? (b) If they are paid a total wage of ₹18,000 for completing the work together, determine the fair financial wage of each worker based on their daily productivity.",
+        "ml": "സമയവും ജോലിയും സംബന്ധിച്ച ഗണിതശാസ്ത്ര തത്ത്വങ്ങളും യൂണിറ്ററി മെത്തേഡും വിശദീകരിക്കുക. ഒരു നിർമ്മാണ ജോലി പൂർത്തിയാക്കാൻ A-ക്ക് 12 ദിവസവും, B-ക്ക് 15 ദിവസവും, C-ക്ക് 20 ദിവസവും വേണം. (a) മൂവരും ഒന്നിച്ച് ജോലി ചെയ്താൽ എത്ര ദിവസങ്ങൾ കൊണ്ട് ജോലി പൂർത്തിയാകും? (b) ഈ ജോലിക്ക് ആകെ ₹18,000 കൂലി ലഭിച്ചാൽ, ഓരോരുത്തരുടെയും പ്രതിദിന പ്രവർത്തനക്ഷമത അനുസരിച്ച് ലഭിക്കേണ്ട കൂലി എത്രയെന്ന് കണക്കാക്കുക.",
+        "modelAnswer": {
+          "en": "PART 1: Foundations of Time & Work Mechanics\n- The rate of work is inversely proportional to time: Work Rate (R) = 1 / Time (T).\n- When individuals work simultaneously without interference, their individual daily rates add up linearly: R_total = R_1 + R_2 + ... + R_n.\n- Remuneration Rule: When workers work for the same total duration, total earnings must be apportioned strictly in the ratio of their 1-day work efficiencies.\n\nPART 2: Calculating Joint Completion Time\nGiven:\n- A's 1-day work = 1 / 12\n- B's 1-day work = 1 / 15\n- C's 1-day work = 1 / 20\n\nCombined 1-day work of (A + B + C):\n= 1/12 + 1/15 + 1/20\nLCM of 12, 15, 20 is 60.\n= (5 + 4 + 3) / 60 = 12 / 60 = 1 / 5.\n\nTherefore, time required for A, B, and C working together = 1 / (1/5) = 5 days.\n\nPART 3: Wage Distribution Based on Productivity\nRatio of work efficiency = (1/12) : (1/15) : (1/20)\nMultiplying throughout by LCM (60):\n= 5 : 4 : 3.\n\nTotal ratio parts = 5 + 4 + 3 = 12 parts.\nTotal wages = ₹18,000.\nValue of 1 part = 18,000 / 12 = ₹1,500.\n\n- A's Wage = 5 * ₹1,500 = ₹7,500\n- B's Wage = 4 * ₹1,500 = ₹6,000\n- C's Wage = 3 * ₹1,500 = ₹4,500\n\nVerification: 7,500 + 6,000 + 4,500 = ₹18,000.\nFinal Answers: (a) Project completes in 5 days; (b) Wages: A receives ₹7,500, B receives ₹6,000, and C receives ₹4,500.",
+          "ml": "പ്രതിദിന ജോലി നിരക്ക്: A = 1/12, B = 1/15, C = 1/20.\nമൂവരുടെയും 1 ദിവസത്തെ ജോലി = 1/12 + 1/15 + 1/20 = 12/60 = 1/5.\n(a) ജോലി തീരാൻ വേണ്ട ദിവസങ്ങൾ = 5 ദിവസങ്ങൾ.\n(b) കാര്യക്ഷമതയുടെ അനുപാതം = 5 : 4 : 3 (ആകെ 12 ഭാഗങ്ങൾ). 1 ഭാഗം = ₹1,500.\nA-യുടെ കൂലി = ₹7,500, B-യുടെ കൂലി = ₹6,000, C-യുടെ കൂലി = ₹4,500."
+        }
+      }
+    ]
+  },
+  "4": {
+    "tab_name": "Algebra & Logarithms",
+    "title": "Mathematics Mock Exam · Module 4 (Algebra & Logarithms)",
+    "subtitle": "Calicut University FYUGP · Linear Equations, Quadratics & Logarithms · 25 Marks · 30 min",
+    "glanceTitle": "📖 Module 4: Equations & Logarithmic Laws",
+    "glanceSubtitle": "· പ്രധാന ഭാഗങ്ങൾ ഒറ്റനോട്ടത്തിൽ",
+    "glanceIntro": "Standard algebraic formulas, quadratic solutions, and logarithmic operational laws:",
+    "glanceItems": [
+      {
+        "title": "1. System of Linear Equations",
+        "desc": "Solving simultaneous equations in two variables via elimination or substitution. Consistency condition: a1/a2 != b1/b2 for unique solution."
+      },
+      {
+        "title": "2. Quadratic Equations & Formula",
+        "desc": "Standard form: ax^2 + bx + c = 0. Quadratic roots: x = (-b +- sqrt(b^2 - 4ac)) / (2a). Sum of roots = -b/a, product of roots = c/a."
+      },
+      {
+        "title": "3. Discriminant Nature of Roots",
+        "desc": "Delta = b^2 - 4ac. If Delta > 0: two distinct real roots; if Delta = 0: two equal real roots; if Delta < 0: complex/imaginary roots."
+      },
+      {
+        "title": "4. Fundamental Laws of Logarithms",
+        "desc": "log(xy) = log x + log y; log(x/y) = log x - log y; log(x^k) = k * log x; log_b(b) = 1; log_b(1) = 0."
+      }
+    ],
+    "rubricEn": "Provide complete algebraic steps when isolating variables. State logarithmic product, quotient, and power rules explicitly.",
+    "rubricMl": "രേഖീയ സമവാക്യങ്ങളുടെയും ദ്വിമാന സമവാക്യങ്ങളുടെയും ഘട്ടങ്ങൾ, ലോഗരിതം നിയമങ്ങൾ എന്നിവ വ്യക്തമായി കാണിക്കണം.",
+    "questions": [
+      {
+        "id": 0,
+        "module": 4,
+        "marks": 5,
+        "targetWords": 90,
+        "type": "short_problem",
+        "en": "Solve the following system of linear simultaneous equations using the method of elimination: 3x + 4y = 25 and 2x - y = 9.",
+        "ml": "3x + 4y = 25, 2x - y = 9 എന്നീ രേഖീയ സമവാക്യങ്ങൾ നിർദ്ധാരണം ചെയ്ത് x, y എന്നിവയുടെ വിലകൾ കണ്ടെത്തുക.",
+        "modelAnswer": {
+          "en": "Given equations:\n1) 3x + 4y = 25\n2) 2x - y = 9\n\nStep 1: Multiply equation (2) by 4 to match the y-coefficients:\n4 * (2x - y) = 4 * 9 ==> 8x - 4y = 36  --- (Equation 3)\n\nStep 2: Add equation (1) and equation (3):\n(3x + 4y) + (8x - 4y) = 25 + 36\n11x = 61 ==> x = 61 / 11.\n\nStep 3: Substitute x into equation (2) to solve for y:\n2(61/11) - y = 9\n122/11 - 9 = y ==> y = (122 - 99) / 11 = 23 / 11.\n\nVerification in (1): 3(61/11) + 4(23/11) = (183 + 92)/11 = 275/11 = 25 (Verified).\nFinal Answer: x = 61/11 (5.545) and y = 23/11 (2.091).",
+          "ml": "സമവാക്യം (2) നെ 4 കൊണ്ട് ഗുണിച്ചാൽ: 8x - 4y = 36.\nസമവാക്യം (1) ഉം ഇതും കൂട്ടുമ്പോൾ: 11x = 61 ==> x = 61/11.\ny യുടെ വില = 23/11."
+        }
+      },
+      {
+        "id": 1,
+        "module": 4,
+        "marks": 5,
+        "targetWords": 90,
+        "type": "short_problem",
+        "en": "State the three primary laws of logarithms. Simplify the expression: log10(50) + log10(20) - log10(100).",
+        "ml": "ലോഗരിതത്തിന്റെ മൂന്ന് പ്രാഥമിക നിയമങ്ങൾ പ്രസ്താവിക്കുക. log10(50) + log10(20) - log10(100) എന്ന പദം ലഘൂകരിക്കുക.",
+        "modelAnswer": {
+          "en": "1. Primary Laws of Logarithms:\n- Product Rule: log_b(M * N) = log_b(M) + log_b(N)\n- Quotient Rule: log_b(M / N) = log_b(M) - log_b(N)\n- Power Rule: log_b(M^k) = k * log_b(M)\n\n2. Simplification:\nGiven: log10(50) + log10(20) - log10(100)\nApplying Product Rule to the addition terms:\nlog10(50 * 20) - log10(100) = log10(1,000) - log10(100)\n\nApplying Quotient Rule:\n= log10(1,000 / 100) = log10(10)\n\nSince log10(10) = 1:\nResult = 1.\n\nFinal Answer: The simplified value is 1.",
+          "ml": "ലോഗരിതം നിയമങ്ങൾ:\n1. log(MN) = log M + log N\n2. log(M/N) = log M - log N\n3. log(M^k) = k * log M.\nലഘൂകരണം: log(50 * 20) - log(100) = log(1000) - log(100) = log(1000/100) = log(10) = 1."
+        }
+      },
+      {
+        "id": 2,
+        "module": 4,
+        "marks": 15,
+        "targetWords": 300,
+        "type": "essay_problem",
+        "en": "Explain the comprehensive theory of Quadratic Equations. Discuss the significance of the Discriminant Delta = b^2 - 4ac in determining the nature of roots. Problem: Solve the quadratic equation 3x^2 - 11x + 6 = 0 using both: (a) Factorization method, and (b) Quadratic formula method. Verify the mathematical relationship between the roots and coefficients.",
+        "ml": "ദ്വിമാന സമവാക്യങ്ങളുടെ തത്ത്വങ്ങൾ വിശദീകരിക്കുക. വിവേചകം (Discriminant Delta = b^2 - 4ac) എപ്രകാരമാണ് മൂലങ്ങളുടെ സ്വഭാവം നിർണ്ണയിക്കുന്നത് എന്ന് വ്യക്തമാക്കുക. 3x^2 - 11x + 6 = 0 എന്ന സമവാക്യം: (a) ഫാക്ടറൈസേഷൻ രീതിയിലും, (b) ക്വാഡ്രാറ്റിക് ഫോർമുല രീതിയിലും നിർദ്ധാരണം ചെയ്യുക. മൂലങ്ങളും ഗുണകങ്ങളും തമ്മിലുള്ള ബന്ധം തെളിയിക്കുക.",
+        "modelAnswer": {
+          "en": "PART 1: Quadratic Theory & The Discriminant\nA quadratic equation has standard form ax^2 + bx + c = 0 (a != 0).\nThe roots are given by: x = [-b +- sqrt(b^2 - 4ac)] / (2a).\nThe term under the square root, Delta = b^2 - 4ac, is the Discriminant:\n- If Delta > 0: The equation has two distinct real roots.\n- If Delta = 0: The equation has two equal (coincident) real roots.\n- If Delta < 0: The equation has no real roots (two complex conjugate roots).\n\nPART 2: Method (a) - Factorization\nGiven: 3x^2 - 11x + 6 = 0\nWe need two numbers whose product is a * c = 3 * 6 = 18 and sum is b = -11.\nThe factors are -9 and -2 (since -9 * -2 = 18 and -9 + (-2) = -11).\nRewrite middle term:\n3x^2 - 9x - 2x + 6 = 0\n3x(x - 3) - 2(x - 3) = 0\n(3x - 2)(x - 3) = 0\nSetting each factor to zero:\n3x - 2 = 0 ==> x = 2/3\nx - 3 = 0 ==> x = 3.\n\nPART 3: Method (b) - Quadratic Formula\nHere, a = 3, b = -11, c = 6.\nDelta = b^2 - 4ac = (-11)^2 - 4(3)(6) = 121 - 72 = 49.\nSince Delta = 49 > 0, roots are real and rational (sqrt(49) = 7).\nx = [-(-11) +- 7] / (2 * 3) = (11 +- 7) / 6.\n- Root 1: x_1 = (11 + 7) / 6 = 18 / 6 = 3.\n- Root 2: x_2 = (11 - 7) / 6 = 4 / 6 = 2/3.\nBoth methods yield identical roots: x = 3 and x = 2/3.\n\nPART 4: Verification of Relations\n1. Sum of roots: x_1 + x_2 = 3 + 2/3 = 11/3.\nFormula: -b / a = -(-11) / 3 = 11/3 (Matches).\n2. Product of roots: x_1 * x_2 = 3 * (2/3) = 2.\nFormula: c / a = 6 / 3 = 2 (Matches).\n\nFinal Answers: Roots are x = 3 and x = 2/3; relations verified.",
+          "ml": "ax^2 + bx + c = 0 ൽ Delta = b^2 - 4ac ആണ് വിവേചകം.\n(a) ഫാക്ടറൈസേഷൻ: 3x^2 - 9x - 2x + 6 = 0 ==> (3x - 2)(x - 3) = 0. മൂലങ്ങൾ x = 3, x = 2/3.\n(b) സൂത്രവാക്യം: x = [11 +- sqrt(49)] / 6 = (11 +- 7) / 6 ==> x = 3, x = 2/3.\nമൂലങ്ങളുടെ തുക = -b/a = 11/3. മൂലങ്ങളുടെ ഗുണനഫലം = c/a = 6/3 = 2."
+        }
+      }
+    ]
+  }
+};
+
+const byId = id => document.getElementById(id);
+const keyPrefix = 'academic-hub-math-theory-v1-mod';
+let currentModule = 1;
+let currentActiveTab = 0;
+let timeRemaining = 1800; // 30 minutes in seconds
+let timerInterval = null;
+let examStarted = false;
+let answers = { 0: '', 1: '', 2: '' };
+
+function formatTime(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+function updateAnalogClock(remainingSec) {
+  const total = 1800;
+  const elapsed = total - remainingSec;
+  const progressRatio = Math.min(1, Math.max(0, elapsed / total));
+  const circ = 2 * Math.PI * 44;
+  const dial = byId('dial-progress');
+  if (dial) {
+    dial.style.strokeDasharray = circ;
+    dial.style.strokeDashoffset = circ * (1 - progressRatio);
+  }
+  const minHand = byId('clock-min');
+  const secHand = byId('clock-sec');
+  if (minHand) {
+    const minDeg = (elapsed / 60) * 6; // 6 deg per minute
+    minHand.setAttribute('transform', `rotate(${minDeg} 50 50)`);
+  }
+  if (secHand) {
+    const secDeg = (elapsed % 60) * 6; // 6 deg per sec
+    secHand.setAttribute('transform', `rotate(${secDeg} 50 50)`);
+  }
+}
+
+function tick() {
+  if (!examStarted) return;
+  if (timeRemaining > 0) {
+    timeRemaining--;
+    const digits = byId('clock-digits');
+    if (digits) digits.textContent = formatTime(timeRemaining);
+    updateAnalogClock(timeRemaining);
+
+    const clock = byId('clock');
+    if (clock) {
+      if (timeRemaining <= 300) {
+        clock.setAttribute('data-urgent', 'true');
+      } else {
+        clock.removeAttribute('data-urgent');
+      }
+    }
+  } else {
+    clearInterval(timerInterval);
+    alert('Time is up! Let us generate your performance report.');
+    generateReport();
+  }
+}
+
+function startTimer() {
+  if (timerInterval) clearInterval(timerInterval);
+  examStarted = true;
+  byId('clock').hidden = false;
+  timerInterval = setInterval(tick, 1000);
+}
+
+function renderGlance(modNum) {
+  const mod = MODULES_DATA[modNum];
+  const card = byId('module-glance-card');
+  if (!card || !mod) return;
+  const itemsHtml = mod.glanceItems.map(item => `
+    <div class="glance-item">
+      <strong>${item.title}</strong>
+      <p>${item.desc || item.text}</p>
+    </div>
+  `).join('');
+  card.innerHTML = `
+    <h3>${mod.glanceTitle} <span lang="ml" style="font-size:0.92rem;font-weight:600;color:#2563eb;">${mod.glanceSubtitle || ''}</span></h3>
+    <p style="font-size:0.88rem;color:#334155;margin:0 0 8px 0;">${mod.glanceIntro || mod.glanceDesc || ''}</p>
+    <div class="glance-grid">${itemsHtml}</div>
+  `;
+}
+
+function switchTab(tabIndex) {
+  currentActiveTab = parseInt(tabIndex, 10);
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    const idx = parseInt(btn.dataset.tab, 10);
+    const isActive = idx === currentActiveTab;
+    btn.classList.toggle('active', isActive);
+    btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+  });
+
+  document.querySelectorAll('.tab-pane').forEach(p => p.hidden = true);
+  const targetPane = byId(`pane-tab-${currentActiveTab}`);
+  if (targetPane) targetPane.hidden = false;
+
+  const timerActiveTab = byId('timer-active-tab-title');
+  if (timerActiveTab) {
+    if (currentActiveTab === 0) timerActiveTab.textContent = 'Glance Overview';
+    else if (currentActiveTab <= 3) timerActiveTab.textContent = `Question ${currentActiveTab} of 3`;
+    else timerActiveTab.textContent = 'Performance Report';
+  }
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function countWords(str) {
+  if (!str) return 0;
+  return str.trim().split(/\s+/).filter(Boolean).length;
+}
+
+function renderQuestions() {
+  const mod = MODULES_DATA[currentModule];
+  const container = byId('question-panes-container');
+  if (!container || !mod) return;
+  container.innerHTML = '';
+
+  mod.questions.forEach((q, idx) => {
+    const tabNum = idx + 1;
+    const pane = document.createElement('section');
+    pane.className = 'panel tab-pane';
+    pane.id = `pane-tab-${tabNum}`;
+    pane.hidden = true;
+
+    pane.innerHTML = `
+      <div class="question-card">
+        <span class="q-badge">Question ${tabNum} · ${q.marks} Marks · Target ~${q.targetWords} Words</span>
+        <h3 class="q-title">${q.en}</h3>
+        ${q.ml ? `<div class="q-translation" lang="ml">${q.ml}</div>` : ''}
+        
+        <textarea 
+          class="answer-textarea" 
+          id="ans-textarea-${idx}" 
+          placeholder="Type or voice-dictate your complete step-by-step academic answer here..."
+          aria-label="Answer for question ${tabNum}"
+        >${answers[idx] || ''}</textarea>
+
+        <div class="word-counter" id="wc-${idx}">
+          <span class="wc-text">Words: 0 / ${q.targetWords}</span>
+          <span class="wc-status">Under threshold</span>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;">
+          <button type="button" class="btn-secondary toggle-model-btn" data-qidx="${idx}">
+            💡 View Step-by-Step Model Answer & Rubric
+          </button>
+          
+          <button type="button" class="btn-primary next-tab-btn" data-next="${tabNum + 1}">
+            ${tabNum === 3 ? 'Finish & Generate Report 📊' : 'Save & Next Question →'}
+          </button>
+        </div>
+
+        <div class="model-answer-box" id="model-box-${idx}" hidden>
+          <h4>
+            <span>Model Solution & Marking Points</span>
+            <span style="font-size:0.75rem;color:#64748b;font-weight:600;">Calicut University Standard</span>
+          </h4>
+          <div class="model-content"><strong>Answer / Core Solution:</strong>\n${q.modelAnswer.en}\n\n<strong>വിശദീകരണം / മലയാള പരിഭാഷ:</strong>\n${q.modelAnswer.ml || ''}</div>
+        </div>
+      </div>
+    `;
+
+    container.appendChild(pane);
+
+    const ta = pane.querySelector(`#ans-textarea-${idx}`);
+    const wcEl = pane.querySelector(`#wc-${idx}`);
+    
+    function updateWc() {
+      const words = countWords(ta.value);
+      answers[idx] = ta.value;
+      wcEl.querySelector('.wc-text').textContent = `Words: ${words} / ${q.targetWords}`;
+      const statusSpan = wcEl.querySelector('.wc-status');
+      
+      if (words < q.targetWords * 0.7) {
+        wcEl.className = 'word-counter warning';
+        statusSpan.textContent = 'Needs more details (~' + Math.round(q.targetWords * 0.7 - words) + ' more words)';
+      } else {
+        wcEl.className = 'word-counter good';
+        statusSpan.textContent = '✓ Target range satisfied';
+      }
+    }
+
+    ta.addEventListener('input', updateWc);
+    updateWc();
+
+    const toggleBtn = pane.querySelector('.toggle-model-btn');
+    const modelBox = pane.querySelector(`#model-box-${idx}`);
+    toggleBtn.addEventListener('click', () => {
+      modelBox.hidden = !modelBox.hidden;
+      toggleBtn.textContent = modelBox.hidden ? '💡 View Step-by-Step Model Answer & Rubric' : 'Hide Model Answer ✕';
+    });
+
+    const nextBtn = pane.querySelector('.next-tab-btn');
+    nextBtn.addEventListener('click', () => {
+      if (tabNum === 3) {
+        generateReport();
+      } else {
+        switchTab(tabNum + 1);
+      }
+    });
+  });
+}
+
+function generateReport() {
+  const mod = MODULES_DATA[currentModule];
+  const timeUsedSec = 1800 - timeRemaining;
+  byId('report-time-taken').textContent = formatTime(timeUsedSec);
+
+  let totalScore = 0;
+  const breakdownContainer = byId('report-answers-breakdown');
+  breakdownContainer.innerHTML = '';
+
+  mod.questions.forEach((q, idx) => {
+    const text = answers[idx] || '';
+    const words = countWords(text);
+    let awarded = 0;
+    
+    if (words >= q.targetWords * 0.8) {
+      awarded = q.marks;
+    } else if (words >= q.targetWords * 0.4) {
+      awarded = Math.round(q.marks * 0.7);
+    } else if (words > 10) {
+      awarded = Math.round(q.marks * 0.4);
+    } else {
+      awarded = 0;
+    }
+    totalScore += awarded;
+
+    const qSummary = document.createElement('div');
+    qSummary.className = 'panel';
+    qSummary.style.padding = '14px 18px';
+    qSummary.style.marginBottom = '12px';
+    qSummary.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>Question ${idx + 1} (${q.marks} Marks)</strong>
+        <span style="font-weight:800;color:${awarded > 0 ? '#059669' : '#dc2626'};">Score: ${awarded} / ${q.marks}</span>
+      </div>
+      <p style="margin:6px 0 4px;font-size:0.88rem;color:#475569;">Words Written: ${words} · Target: ~${q.targetWords}</p>
+    `;
+    breakdownContainer.appendChild(qSummary);
+  });
+
+  const pct = Math.round((totalScore / 25) * 100);
+  byId('report-total-score').textContent = `${totalScore} / 25`;
+  byId('report-percentage').textContent = `${pct}%`;
+
+  let grade = 'A+';
+  if (pct >= 85) grade = 'A+ (Outstanding)';
+  else if (pct >= 70) grade = 'A (Excellent)';
+  else if (pct >= 55) grade = 'B+ (Good)';
+  else if (pct >= 40) grade = 'B (Satisfactory)';
+  else grade = 'Needs Practice';
+  
+  byId('report-grade').textContent = grade;
+
+  if (byId('report-rubric-en')) byId('report-rubric-en').innerHTML = `<strong>Evaluation Standard:</strong> ${mod.rubricEn || 'Answers are graded according to Calicut University FYUGP criteria, verifying clarity of definition, steps, formulas, and analytical explanation.'}`;
+  if (byId('report-rubric-ml')) byId('report-rubric-ml').innerHTML = `<strong>മൂല്യനിർണ്ണയ മാനദണ്ഡം:</strong> ${mod.rubricMl || 'കാലിക്കറ്റ് സർവ്വകലാശാലയുടെ ചോദ്യപേപ്പർ മാതൃക അനുസരിച്ച് കൃത്യമായ സമവാക്യങ്ങൾ, ഘട്ടങ്ങൾ, നിർവചനങ്ങൾ, വിശകലനം എന്നിവ പരിശോധിച്ച് തയ്യാറാക്കിയത്.'}`;
+
+  byId('tab-btn-4').hidden = false;
+  switchTab(4);
+}
+
+function switchModule(modNum) {
+  currentModule = parseInt(modNum, 10);
+  const mod = MODULES_DATA[currentModule];
+  if (!mod) return;
+
+  document.querySelectorAll('.module-tab-btn').forEach(btn => {
+    const m = parseInt(btn.dataset.module, 10);
+    const isActive = m === currentModule;
+    btn.classList.toggle('active', isActive);
+    btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+  });
+
+  byId('header-title').textContent = `${mod.title}`;
+  byId('header-subtitle').textContent = mod.subtitle;
+  const tab0Span = byId('tab-btn-0')?.querySelector('span:first-child');
+  if (tab0Span) tab0Span.textContent = `📖 Module ${currentModule} Glance`;
+
+  renderGlance(currentModule);
+  renderQuestions();
+
+  answers = { 0: '', 1: '', 2: '' };
+  timeRemaining = 1800;
+  if (timerInterval) clearInterval(timerInterval);
+  examStarted = false;
+  byId('clock').hidden = true;
+  byId('tab-btn-4').hidden = true;
+
+  switchTab(0);
+}
+
+document.querySelectorAll('.module-tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => switchModule(btn.dataset.module));
+});
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (!btn.hidden) switchTab(btn.dataset.tab);
+  });
+});
+
+byId('start-exam-btn').addEventListener('click', () => {
+  startTimer();
+  switchTab(1);
+});
+
+byId('restart-exam-btn').addEventListener('click', () => {
+  switchTab(0);
+});
+
+// Initial startup
+renderGlance(1);
+renderQuestions();
+switchTab(0);
+</script>
+</body>
+</html>
