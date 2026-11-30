@@ -2018,15 +2018,15 @@ a[download], button[download], [download], .btn-download, .download, #downloadBt
   }
 
   .soc-header-title {
-    font-size: clamp(12px, 3.3vw, 17px) !important;
-    white-space: nowrap !important;
-    line-height: 1.25 !important;
+    font-size: 20px !important;
+    white-space: normal !important;
+    line-height: 1.35 !important;
   }
 
   .soc-header-sub {
-    font-size: clamp(9.5px, 2.6vw, 13px) !important;
-    white-space: nowrap !important;
-    line-height: 1.35 !important;
+    font-size: 15px !important;
+    white-space: normal !important;
+    line-height: 1.45 !important;
     margin-top: 4px !important;
   }
 
@@ -2099,10 +2099,10 @@ a[download], button[download], [download], .btn-download, .download, #downloadBt
   .soc-module-tabs-row .soc-mod-tab-btn {
     white-space: normal !important;
     text-align: center !important;
-    font-size: 10.5px !important;
-    line-height: 1.25 !important;
-    padding: 8px 4px !important;
-    min-height: 46px !important;
+    font-size: 14.5px !important;
+    line-height: 1.35 !important;
+    padding: 10px 6px !important;
+    min-height: 48px !important;
     border-radius: 10px !important;
     display: flex !important;
     align-items: center !important;
@@ -2110,41 +2110,28 @@ a[download], button[download], [download], .btn-download, .download, #downloadBt
     word-break: break-word !important;
   }
 
-  /* CHAPTER PILLS ON MOBILE — STRICTLY 2 ROWS */
-  /* For <= 4 items: 2 columns, 2 rows (Zero horizontal scroll needed) */
+  /* CHAPTER PILLS ON MOBILE — ZERO HORIZONTAL SCROLL, FIT IN SCREEN */
+  .soc-chapter-pills-list,
+  .soc-chapter-pills-grid,
   .soc-chapter-pills-list:not(:has(> :nth-child(5))),
-  .soc-chapter-pills-grid:not(:has(> :nth-child(5))) {
-    display: grid !important;
-    grid-template-columns: repeat(2, 1fr) !important;
-    grid-template-rows: auto auto !important;
-    grid-auto-flow: row !important;
-    gap: 6px !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    overflow-x: visible !important;
-  }
-  .soc-chapter-pills-list:has(> :nth-child(3):last-child) > :nth-child(3),
-  .soc-chapter-pills-grid:has(> :nth-child(3):last-child) > :nth-child(3) {
-    grid-column: span 2 !important;
-  }
-
-  /* For > 4 items (5, 6, 7, 8): STRICTLY 2 ROWS WITH HORIZONTAL SCROLL */
+  .soc-chapter-pills-grid:not(:has(> :nth-child(5))),
   .soc-chapter-pills-list:has(> :nth-child(5)),
   .soc-chapter-pills-grid:has(> :nth-child(5)),
   .soc-chapter-pills-list:has(> :nth-child(7)),
   .soc-chapter-pills-grid:has(> :nth-child(7)) {
     display: grid !important;
-    grid-template-columns: none !important;
-    grid-template-rows: repeat(2, auto) !important;
-    grid-auto-flow: column !important;
-    grid-auto-columns: max-content !important;
-    overflow-x: auto !important;
-    -webkit-overflow-scrolling: touch !important;
-    padding-bottom: 8px !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-rows: auto !important;
+    grid-auto-flow: row !important;
+    overflow-x: visible !important;
+    padding-bottom: 0 !important;
     gap: 8px !important;
     width: 100% !important;
     max-width: 100% !important;
-    scrollbar-width: thin !important;
+  }
+  .soc-chapter-pills-list:has(> :nth-child(3):last-child) > :nth-child(3),
+  .soc-chapter-pills-grid:has(> :nth-child(3):last-child) > :nth-child(3) {
+    grid-column: span 2 !important;
   }
 
   .soc-chapter-pills-list .soc-pill-btn,
@@ -2152,16 +2139,60 @@ a[download], button[download], [download], .btn-download, .download, #downloadBt
   .soc-chapter-pills-grid .soc-ch-pill-btn,
   .soc-chapter-pills-grid .soc-pill-btn,
   .soc-chapter-pills-grid .soc-ch-pill {
-    white-space: nowrap !important;
-    padding: 9px 15px !important;
-    font-size: 13px !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+    text-align: center !important;
+    padding: 10px 10px !important;
+    font-size: 15px !important;
+    line-height: 1.35 !important;
     font-weight: 600 !important;
-    min-height: 40px !important;
-    display: inline-flex !important;
+    min-height: 44px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    display: flex !important;
     align-items: center !important;
     justify-content: center !important;
-    border-radius: 9999px !important;
+    border-radius: 12px !important;
     box-sizing: border-box !important;
+  }
+
+  /* Zoomed Mobile Reading View */
+  .soc-page-wrapper {
+    padding: 8px 6px !important;
+    max-width: 100% !important;
+  }
+
+  .soc-nav-card,
+  .soc-reading-section {
+    padding: 14px 12px !important;
+    border-radius: 16px !important;
+  }
+
+  .soc-reading-body,
+  .soc-reading-body p,
+  .concept-block p,
+  #chapter-reading-section p,
+  .reading-content p,
+  .qa-answer,
+  .soc-reading-body li {
+    font-size: 18.5px !important;
+    line-height: 1.78 !important;
+  }
+
+  .soc-reading-body h2,
+  .soc-reading-body h3,
+  .soc-reading-title,
+  #soc-active-title {
+    font-size: 20px !important;
+    line-height: 1.4 !important;
+  }
+
+  .mcq-opt,
+  .soc-mcq-opt,
+  .soc-reveal-btn {
+    font-size: 17px !important;
+    line-height: 1.55 !important;
+    min-height: 44px !important;
   }
 
   /* Prevent any table from blowing out viewport */
