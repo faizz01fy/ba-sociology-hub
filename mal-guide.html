@@ -3445,7 +3445,6 @@ a[download], button[download], [download], .btn-download, .download, #downloadBt
       });
 
       currentPartIndex = 0;
-      showAllParts = false;
       renderChapterPart(chId);
 
       if (shouldScroll) {
@@ -3455,7 +3454,6 @@ a[download], button[download], [download], .btn-download, .download, #downloadBt
 
     const PART_CHUNK_SIZE = 6;
     let currentPartIndex = 0;
-    let showAllParts = false;
 
     function renderChapterPart(chId) {
       const view = document.getElementById('chapter-view-' + chId);
@@ -3479,27 +3477,20 @@ a[download], button[download], [download], .btn-download, .download, #downloadBt
       const start = currentPartIndex * PART_CHUNK_SIZE;
       const end = start + PART_CHUNK_SIZE;
       items.forEach((el, idx) => {
-        el.style.display = (showAllParts || (idx >= start && idx < end)) ? '' : 'none';
+        el.style.display = (idx >= start && idx < end) ? '' : 'none';
       });
 
       controls.style.display = 'flex';
       controls.innerHTML =
-        '<button type="button" class="mal-part-btn" onclick="changePart(-1)" ' + (showAllParts || currentPartIndex === 0 ? 'disabled' : '') + '>← Prev Part</button>' +
-        '<span class="mal-part-indicator">' + (showAllParts ? 'All ' + totalParts + ' Parts' : 'Part ' + (currentPartIndex + 1) + ' of ' + totalParts) + '</span>' +
-        '<button type="button" class="mal-part-btn primary" onclick="changePart(1)" ' + (showAllParts || currentPartIndex >= totalParts - 1 ? 'disabled' : '') + '>Next Part →</button>' +
-        '<button type="button" class="mal-part-btn" onclick="toggleAllParts()">' + (showAllParts ? 'Paginate Parts' : 'Show Full Chapter') + '</button>';
+        '<button type="button" class="mal-part-btn" onclick="changePart(-1)" ' + (currentPartIndex === 0 ? 'disabled' : '') + '>← Prev Part</button>' +
+        '<span class="mal-part-indicator">' + 'Part ' + (currentPartIndex + 1) + ' of ' + totalParts + '</span>' +
+        '<button type="button" class="mal-part-btn primary" onclick="changePart(1)" ' + (currentPartIndex >= totalParts - 1 ? 'disabled' : '') + '>Next Part →</button>';
     }
 
     function changePart(delta) {
-      showAllParts = false;
       currentPartIndex += delta;
       renderChapterPart(currentChapterId);
       scrollToReader();
-    }
-
-    function toggleAllParts() {
-      showAllParts = !showAllParts;
-      renderChapterPart(currentChapterId);
     }
 
     function navigateChapter(delta) {
