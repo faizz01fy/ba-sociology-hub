@@ -6943,7 +6943,6 @@ a[download], button[download], [download], .btn-download, .download, #downloadBt
   var currentModIdx = 0;
   var currentChIdx = 0;
   var currentPartIdx = 0;
-  var showAllParts = false;
   var showCoverToc = false;
 
   function getChapterLabel(idx) {
@@ -7008,16 +7007,15 @@ a[download], button[download], [download], .btn-download, .download, #downloadBt
     var start = currentPartIdx * PART_SIZE;
     var end = start + PART_SIZE;
     children.forEach(function(el, i) {
-      el.style.display = (showAllParts || (i >= start && i < end)) ? '' : 'none';
+      el.style.display = (i >= start && i < end) ? '' : 'none';
     });
 
     w.appendChild(controls);
     controls.style.display = totalParts > 1 ? 'flex' : 'none';
     controls.innerHTML =
-      '<button type="button" class="guide-part-btn" onclick="changeGuidePart(-1)" ' + (showAllParts || currentPartIdx === 0 ? 'disabled' : '') + '>← Prev Part</button>' +
-      '<span class="guide-part-ind">' + (showAllParts ? 'All ' + totalParts + ' Parts' : 'Part ' + (currentPartIdx + 1) + ' of ' + totalParts) + '</span>' +
-      '<button type="button" class="guide-part-btn primary" onclick="changeGuidePart(1)" ' + (showAllParts || currentPartIdx >= totalParts - 1 ? 'disabled' : '') + '>Next Part →</button>' +
-      '<button type="button" class="guide-part-btn" onclick="toggleGuideAllParts()">' + (showAllParts ? 'Paginate Parts' : 'Show Full Chapter') + '</button>';
+      '<button type="button" class="guide-part-btn" onclick="changeGuidePart(-1)" ' + (currentPartIdx === 0 ? 'disabled' : '') + '>← Prev Part</button>' +
+      '<span class="guide-part-ind">' + 'Part ' + (currentPartIdx + 1) + ' of ' + totalParts + '</span>' +
+      '<button type="button" class="guide-part-btn primary" onclick="changeGuidePart(1)" ' + (currentPartIdx >= totalParts - 1 ? 'disabled' : '') + '>Next Part →</button>';
   }
 
   function updateStickyButtons() {
@@ -7037,7 +7035,6 @@ a[download], button[download], [download], .btn-download, .download, #downloadBt
   window.selectGuideChapter = function(chIdx, shouldScroll) {
     currentChIdx = chIdx;
     currentPartIdx = 0;
-    showAllParts = false;
     GUIDE_MODULES.forEach(function(m, idx) {
       if (m.chapters.indexOf(chIdx) !== -1) currentModIdx = idx;
     });
@@ -7054,17 +7051,11 @@ a[download], button[download], [download], .btn-download, .download, #downloadBt
   };
 
   window.changeGuidePart = function(delta) {
-    showAllParts = false;
     currentPartIdx += delta;
     renderParts();
     if (wrappers[currentChIdx]) {
       wrappers[currentChIdx].scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-  };
-
-  window.toggleGuideAllParts = function() {
-    showAllParts = !showAllParts;
-    renderParts();
   };
 
   window.navigateGuideChapter = function(delta) {
