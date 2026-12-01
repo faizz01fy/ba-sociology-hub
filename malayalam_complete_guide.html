@@ -6998,7 +6998,7 @@ a[download], button[download], [download], .btn-download, .download, #downloadBt
     var controls = document.getElementById('guide-part-controls');
     if (!w || !controls) return;
     var children = Array.from(w.children).filter(function(el) {
-      return !el.classList.contains('chapter-header');
+      return el !== controls && !el.classList.contains('chapter-header');
     });
     var totalParts = Math.max(1, Math.ceil(children.length / PART_SIZE));
     if (currentPartIdx >= totalParts) currentPartIdx = totalParts - 1;
