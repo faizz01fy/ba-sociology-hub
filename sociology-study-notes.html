@@ -142,6 +142,15 @@
       border-radius: 12px;
       background: #ffffff;
     }
+    .study-guide{margin:18px 0 22px;padding:18px 20px;border:1px solid #dbe4ec;border-radius:14px;background:#f8fafc;color:#263548;line-height:1.65}
+    .study-guide h2{margin:0 0 10px;font-size:1.35rem;color:#12243a}
+    .study-guide h3{margin:18px 0 5px;font-size:1.05rem;color:#1c3652}
+    .study-guide p{margin:7px 0}
+    .study-guide ul{margin:7px 0 10px;padding-left:22px}
+    .study-guide li{margin:5px 0}
+    .study-guide a{color:#174f86;text-decoration:underline;text-underline-offset:2px}
+    .guide-note{margin-top:16px!important;font-size:.93rem;color:#536273}
+
   </style>
 </head>
 <body>
@@ -155,6 +164,8 @@
       <h1 style="font-size: 20px; font-weight: 800; color: #0f172a; margin: 0; letter-spacing: -0.3px;">Introductory Sociology · Study Notes &amp; Bilingual Guide</h1>
       <p style="font-size: 13px; color: #64748b; margin: 4px 0 0 0;">Calicut University FYUGP · Chapter Modules &amp; Academic Reading Materials</p>
     </header>
+
+<section class="study-guide" aria-labelledby="sociology-guide-title"><h2 id="sociology-guide-title">Sociology study guide: Modules 1–5</h2><p>This guide introduces the main ideas in the Calicut University FYUGP Sociology course and links to the full bilingual chapter notes. Study one topic at a time: define the concept, connect it to a social example, then compare how a second sociological perspective would explain the same situation.</p><div class="guide-module"><h3>Module 1 · Introducing Sociology</h3><p>Learn what sociology studies and how classical thinkers such as Comte, Durkheim, Marx and Weber explain social order, institutions, inequality and social action.</p><p><a href="/Sociology/Malayalam%20PDF/Sociology_Module_1_Introducing_Sociology_Bilingual_Master">Open Module 1 bilingual chapter notes</a></p></div><div class="guide-module"><h3>Module 2 · Practicing Sociology</h3><p>Connect personal experiences with wider social conditions, form researchable questions, and consider how evidence and method shape a sociological explanation.</p><p><a href="/Sociology/Malayalam%20PDF/Sociology_Module_2_Practicing_Sociology_Bilingual_Master">Open Module 2 bilingual chapter notes</a></p></div><div class="guide-module"><h3>Module 3 · Individual and Society</h3><p>Review social interaction, groups, socialization and social control through six focused chapters.</p><ul><li><a href="/Sociology/Malayalam%20PDF/Sociology_Module_3_Ch1_Social_Interaction_Types_Bilingual_Master">Social interaction and its types</a></li><li><a href="/Sociology/Malayalam%20PDF/Sociology_Module_3_Ch2_Social_Groups_Types_Bilingual_Master">Social groups and their types</a></li><li><a href="/Sociology/Malayalam%20PDF/Sociology_Module_3_Ch3_Socialization_Definition_Types_Bilingual_Master">Socialization: meaning and types</a></li><li><a href="/Sociology/Malayalam%20PDF/Sociology_Module_3_Ch4_Agents_of_Socialization_Bilingual_Master">Agents of socialization</a></li><li><a href="/Sociology/Malayalam%20PDF/Sociology_Module_3_Ch5_Stages_of_Socialization_Bilingual_Master">Stages of socialization</a></li><li><a href="/Sociology/Malayalam%20PDF/Sociology_Module_3_Ch6_Social_Control_Types_Agencies_Bilingual_Master">Social control: types and agencies</a></li></ul></div><div class="guide-module"><h3>Module 4 · Sociology and Society</h3><p>Explore the characteristics of society, social institutions, status and role, and the factors that shape social change.</p><ul><li><a href="/Sociology/Malayalam%20PDF/Sociology_Module_4_Ch1_Society_Characteristics_Types_Bilingual_Master">Society: characteristics and types</a></li><li><a href="/Sociology/Malayalam%20PDF/Sociology_Module_4_Ch2_Social_Institutions_Bilingual_Master">Social institutions</a></li><li><a href="/Sociology/Malayalam%20PDF/Sociology_Module_4_Ch3_Social_Structure_Status_Role_Bilingual_Master">Social structure, status and role</a></li><li><a href="/Sociology/Malayalam%20PDF/Sociology_Module_4_Ch4_Social_Change_Factors_Bilingual_Master">Factors of social change</a></li></ul></div><div class="guide-module"><h3>Module 5 · Perceiving Social Dynamics</h3><p>Use the fieldwork assignment to turn a focused question into a responsible plan for observing or studying social life.</p><p><a href="/Sociology_Module_5_Perceiving_Social_Dynamics_Assignment_Bilingual_Master">Open the Module 5 fieldwork guide</a></p></div><p class="guide-note">These pages are revision aids. Confirm current course coverage and terminology against the official syllabus, prescribed readings and your instructor’s guidance.</p></section>
 
     <div class="mod-tabs" id="modTabs" role="tablist" aria-label="Sociology Modules"></div>
 
@@ -242,16 +253,13 @@
       readerEmpty.hidden = false;
 
       mod.items.forEach(function(item) {
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'chap-btn';
-        btn.textContent = '📄 ' + item.label;
-        btn.addEventListener('click', function() {
-          Array.prototype.forEach.call(chapList.children, function(c) { c.classList.remove('active'); });
-          btn.classList.add('active');
-          window.open(item.href, '_blank', 'noopener');
-        });
-        chapList.appendChild(btn);
+        var link = document.createElement('a');
+        link.className = 'chap-btn';
+        link.href = item.href;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.textContent = '📄 ' + item.label;
+        chapList.appendChild(link);
       });
     }
 

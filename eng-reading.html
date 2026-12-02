@@ -122,6 +122,14 @@
       border-color: #1e40af;
       box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
     }
+    .study-guide { margin: 18px 0 22px; padding: 18px 20px; border: 1px solid #dbe4ec; border-radius: 14px; background: #f8fafc; color: #263548; line-height: 1.65; }
+    .study-guide h2 { margin: 0 0 10px; font-size: 1.3rem; color: #12243a; }
+    .study-guide h3 { margin: 16px 0 5px; font-size: 1rem; color: #1c3652; }
+    .study-guide p { margin: 7px 0; }
+    .study-guide ul { margin: 7px 0 10px; padding-left: 22px; }
+    .study-guide li { margin: 5px 0; }
+    .study-guide a { color: #174f86; text-decoration: underline; text-underline-offset: 2px; }
+    .guide-note { margin-top: 14px !important; font-size: .93rem; color: #536273; }
     .reader-box {
       border: 1px solid #e2e8f0;
       border-radius: 16px;
@@ -161,6 +169,42 @@
       <h1 style="font-size: 20px; font-weight: 800; color: #0f172a; margin: 0; letter-spacing: -0.3px;">General English · Reading Guide &amp; Study Notes</h1>
       <p style="font-size: 13px; color: #64748b; margin: 4px 0 0 0;">Calicut University FYUGP · Bilingual Study Modules &amp; Chapter Reader</p>
     </header>
+
+    <section class="study-guide" aria-labelledby="english-guide-title">
+      <h2 id="english-guide-title">General English study guide: Modules 1–4</h2>
+      <p>Use these bilingual chapter pages to review listening, speaking, reading and writing. For each text, identify its main idea, notice how language and structure shape the message, and support your interpretation with examples from the assigned reading.</p>
+      <h3>Module 1 · Listening</h3>
+      <p>Consider how public speech, literature and social commitment communicate ideas to an audience.</p>
+      <ul>
+        <li><a href="/English/Malayalam_PDF/English_Module_1_Ch1_I_Have_A_Dream_Malayalam">I Have a Dream · Chapter 1</a></li>
+        <li><a href="/English/Malayalam_PDF/English_Module_1_Ch2_Anthem_Malayalam">Anthem · Chapter 2</a></li>
+        <li><a href="/English/Malayalam_PDF/English_Module_1_Ch3_Art_As_Social_Work_Malayalam">Art as Social Work · Chapter 3</a></li>
+      </ul>
+      <h3>Module 2 · Speaking</h3>
+      <p>Review tone, dialogue and performance, and explain how a speaker’s choices affect meaning.</p>
+      <ul>
+        <li><a href="/English/Malayalam_PDF/English_Module_2_Ch1_Soft_Language_Malayalam">Soft Language · Chapter 1</a></li>
+        <li><a href="/English/Malayalam_PDF/English_Module_2_Ch2_Death_Of_A_Salesman_Malayalam">Death of a Salesman · Chapter 2</a></li>
+        <li><a href="/English/Malayalam_PDF/English_Module_2_Ch3_Rip_It_Out_Malayalam">Rip It Out · Chapter 3</a></li>
+      </ul>
+      <h3>Module 3 · Reading</h3>
+      <p>Practice close reading by tracing imagery, narrative choices, point of view and the evidence behind an interpretation.</p>
+      <ul>
+        <li><a href="/English/Malayalam_PDF/English_Module_3_Ch1_Reading_Skills_Intro_Malayalam">Reading Skills Introduction · Chapter 1</a></li>
+        <li><a href="/English/Malayalam_PDF/English_Module_3_Ch2_The_Second_Coming_Malayalam">The Second Coming · Chapter 2</a></li>
+        <li><a href="/English/Malayalam_PDF/English_Module_3_Ch3_The_Frog_Prince_Malayalam">The Frog Prince · Chapter 3</a></li>
+        <li><a href="/English/Malayalam_PDF/English_Module_3_Ch4_Optimism_Helen_Keller_Malayalam">Optimism by Helen Keller · Chapter 4</a></li>
+      </ul>
+      <h3>Module 4 · Writing</h3>
+      <p>Build clear paragraphs and reviews with a focused claim, relevant supporting details and an organized conclusion.</p>
+      <ul>
+        <li><a href="/English/Malayalam_PDF/English_Module_4_Ch1_Writing_Skills_Intro_Malayalam">Writing Skills Introduction · Chapter 1</a></li>
+        <li><a href="/English/Malayalam_PDF/English_Module_4_Ch2_Ambedkar_1936_Speech_Malayalam">Ambedkar’s 1936 Speech · Chapter 2</a></li>
+        <li><a href="/English/Malayalam_PDF/English_Module_4_Ch3_Basheer_World_Renowned_Nose_Malayalam">Basheer: The World-Renowned Nose · Chapter 3</a></li>
+        <li><a href="/English/Malayalam_PDF/English_Module_4_Ch4_Cinema_Paradiso_Review_Malayalam">Cinema Paradiso Review · Chapter 4</a></li>
+      </ul>
+      <p class="guide-note">These notes support revision. Check the prescribed syllabus and readings for the current course requirements.</p>
+    </section>
 
     <div class="mod-tabs" id="modTabs" role="tablist" aria-label="English Modules"></div>
 
@@ -228,16 +272,13 @@
       });
       chapList.innerHTML = '';
       mod.items.forEach(function(item) {
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'chap-btn';
-        btn.textContent = '📄 ' + item.label;
-        btn.addEventListener('click', function() {
-          Array.prototype.forEach.call(chapList.children, function(c) { c.classList.remove('active'); });
-          btn.classList.add('active');
-          window.open(item.href, '_blank', 'noopener');
-        });
-        chapList.appendChild(btn);
+        var link = document.createElement('a');
+        link.className = 'chap-btn';
+        link.href = item.href;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.textContent = '📄 ' + item.label;
+        chapList.appendChild(link);
       });
     }
 
